@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Tata letak email: ora ditrapake ing kaca</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Aturan</translation>
     </message>

@@ -258,6 +258,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Dispositio epistulae: paginis non adhibetur</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Normae</translation>
     </message>

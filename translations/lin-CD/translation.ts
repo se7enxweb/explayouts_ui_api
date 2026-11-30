@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Ndenge ya kotya ya mail: esalelamaka te na ba-page</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Mibeko</translation>
     </message>

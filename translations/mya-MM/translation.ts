@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>မေးလ်အပြင်အဆင်- စာမျက်နှာများတွင် မသုံးပါ</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>စည်းမျဉ်းများ</translation>
     </message>

@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>סדירותא דאגרתא: לא מתתסמא על פאתא</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>פוקדנא</translation>
     </message>

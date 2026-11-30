@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Krataa nhyehyɛeɛ: wɔmfa nni dwuma wɔ krataafa so</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Mmara</translation>
     </message>

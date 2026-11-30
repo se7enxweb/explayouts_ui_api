@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Tahora īmēra: kāore e hāngaitia ki ngā whārangi</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Ngā ture</translation>
     </message>

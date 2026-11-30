@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>ប្លង់សំបុត្រ៖ មិនអនុវត្តលើទំព័រ</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>ច្បាប់</translation>
     </message>

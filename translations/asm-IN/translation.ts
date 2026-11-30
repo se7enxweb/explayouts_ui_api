@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>মেইল লেআউট: পৃষ্ঠাত প্ৰযোজ্য নহয়</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>নিয়মসমূহ</translation>
     </message>

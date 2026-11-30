@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Nhazi ozi: a naghị etinye ya na ibe</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Iwu</translation>
     </message>

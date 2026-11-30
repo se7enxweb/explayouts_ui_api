@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>སྦྲག་ཡིག་བཀོད་སྒྲིག ཤོག་ངོས་ལ་མི་སྤྱོད།</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>ཁྲིམས་ཚིག</translation>
     </message>

@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Shimfiɗar wasiƙa: ba a amfani da ita a shafuka</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Ƙa&apos;idoji</translation>
     </message>

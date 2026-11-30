@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>තැපැල් පිරිසැලසුම: පිටුවලට අදාළ නොවේ</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>රීති</translation>
     </message>

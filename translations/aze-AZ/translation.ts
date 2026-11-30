@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Məktub düzümü: səhifələrə tətbiq olunmur</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Qaydalar</translation>
     </message>
