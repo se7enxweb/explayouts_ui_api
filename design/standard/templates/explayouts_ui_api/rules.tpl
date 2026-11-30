@@ -34,7 +34,7 @@
                 {foreach $rules as $rule}
                     <tr>
                         <td>{$rule.id}</td>
-                        <td>{$rule.layout_name|wash}</td>
+                        <td>{$rule.layout_name|wash}{if $rule.applicable|not} <span class="tag">{'Mail layout: not applied to pages'|i18n( 'design/standard/explayouts_ui_api/rules' )}</span>{/if}</td>
                         <td>{$rule.priority}</td>
                         <td>{if $rule.enabled}{'Yes'|i18n( 'design/standard/explayouts_ui_api/rules' )}{else}{'No'|i18n( 'design/standard/explayouts_ui_api/rules' )}{/if}</td>
                         <td>

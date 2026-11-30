@@ -263,6 +263,10 @@
         <translation>Regeln</translation>
     </message>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Mail-Layout: wird auf keine Seite angewendet</translation>
+    </message>
+    <message>
         <source>Layout</source>
         <translation>Layout</translation>
     </message>

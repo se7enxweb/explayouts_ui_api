@@ -1,9 +1,9 @@
 /* The layout editor's page (explayouts_ui_api/app.tpl), first part: runs as a blocking script at the start of <body>,
    where the inline scripts of app.tpl stood until 1.3.22, before the app bundle. Its values are the JSON data blocks
-   #explayouts-app-data (return_to, site_root, i18n) and #explayouts-spa-i18n (the bundle's texts), printed by app.tpl
-   and spa_strings.tpl; it sets the globals the bundle and javascript/explayouts-app.js read, as before:
-   explayoutsBase(), explayoutsServerReturnTo, explayoutsSiteRoot, explayoutsI18n, explayoutsSpaI18n,
-   explayoutsInSiteaccess(), explayoutsReturnTo. */
+   #explayouts-app-data (return_to, group, site_root, i18n) and #explayouts-spa-i18n (the bundle's texts), printed by
+   app.tpl and spa_strings.tpl; it sets the globals the bundle and javascript/explayouts-app.js read, as before:
+   explayoutsBase(), explayoutsServerReturnTo, explayoutsGroup, explayoutsSiteRoot, explayoutsI18n, explayoutsSpaI18n,
+   explayoutsInSiteaccess(), explayoutsReturnTo, explayoutsGroupUrl(). */
 
 // The editor's base URL, with the siteaccess prefix (/admin/...) when there is one.
 function explayoutsBase() { var m = document.querySelector('meta[name="explayouts-base-path"]'); return m ? m.content : '/explayouts_ui_api'; }
@@ -16,9 +16,32 @@ function explayoutsBase() { var m = document.querySelector('meta[name="explayout
     }
     var data = read('explayouts-app-data');
     window.explayoutsServerReturnTo = typeof data.return_to === 'string' ? data.return_to : '';
+    window.explayoutsGroup = data.group === 'mail' || data.group === 'admin' ? data.group : '';
     window.explayoutsSiteRoot = typeof data.site_root === 'string' ? data.site_root : '/';
     window.explayoutsI18n = data.i18n && typeof data.i18n === 'object' ? data.i18n : {};
     window.explayoutsSpaI18n = read('explayouts-spa-i18n');
+})();
+
+// The group of the editor's lists. The layout types, the shared layouts and the new layout form are asked for
+// without the layout the editor opens; explayoutsGroupUrl() adds it (?layout=<id> of the route #layout/<id>), so the
+// API answers with the lists of that layout's group (a mail layout: mail layout types, shared mail layouts), and the
+// group the page was opened for (?group=mail, explayoutsGroup). Any other address is returned as it is.
+(function(){
+    var lists = /\/(?:api\/config\/layout_types|api\/layouts\/shared|layouts\/form\/create)$/;
+    window.explayoutsGroupUrl = function (u) {
+        if (typeof u !== 'string') return u;
+        var x;
+        try { x = new URL(u, window.location.href); } catch (e) { return u; }
+        if (x.origin !== window.location.origin || !lists.test(x.pathname)) return u;
+        var route = /^#\/?layout\/(\d+)(?:[\/?]|$)/.exec(window.location.hash || '');
+        var add = [];
+        if (route && !x.searchParams.has('layout')) add.push('layout=' + route[1]);
+        if (window.explayoutsGroup && !x.searchParams.has('group')) add.push('group=' + encodeURIComponent(window.explayoutsGroup));
+        if (!add.length) return u;
+        var hashAt = u.indexOf('#');
+        var base = hashAt >= 0 ? u.slice(0, hashAt) : u;
+        return base + (base.indexOf('?') >= 0 ? '&' : '?') + add.join('&') + (hashAt >= 0 ? u.slice(hashAt) : '');
+    };
 })();
 
 // Where the editor returns to. Discard, Cancel and closing go to

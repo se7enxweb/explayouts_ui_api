@@ -41,6 +41,7 @@
        javascript/explayouts-app-head.js, which sets the globals the bundle and javascript/explayouts-app.js use. *}
     {def $explayouts_app_data = hash(
         'return_to', $return_to,
+        'group', $editor_group,
         'site_root', '/'|ezurl('no'),
         'i18n', hash(
             'content', 'Content'|i18n( 'design/standard/explayouts_ui_api/app' ),

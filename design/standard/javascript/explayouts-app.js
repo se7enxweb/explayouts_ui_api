@@ -94,6 +94,10 @@ window.explayoutsAppReady = true;
         window.fetch = function(url, options) {
             var isRequest = typeof Request !== 'undefined' && url instanceof Request;
             var method = options && options.method ? options.method : (isRequest ? url.method : 'GET');
+            if (!isWrite(method) && typeof url === 'string' && window.explayoutsGroupUrl) {
+                url = window.explayoutsGroupUrl(url);
+                arguments[0] = url;
+            }
             var urlString = typeof url === 'string' ? url : (url && url.url ? url.url : String(url));
             var token = formToken();
             if (token && isWrite(method) && isSameOrigin(urlString)) {
@@ -117,6 +121,12 @@ window.explayoutsAppReady = true;
     var origXhrSend = XMLHttpRequest.prototype.send;
     var origXhrSetRequestHeader = XMLHttpRequest.prototype.setRequestHeader;
     XMLHttpRequest.prototype.open = function(method, url, async, user, password) {
+        // the lists of the layout's group (explayoutsGroupUrl(), explayouts-app-head.js): layout types, shared
+        // layouts and the new layout form are asked for with the layout the editor opens
+        if (!isWrite(method) && typeof url === 'string' && window.explayoutsGroupUrl) {
+            url = window.explayoutsGroupUrl(url);
+            arguments[1] = url;
+        }
         this._ngMethod = method;
         this._ngUrl = url;
         this._ngHasToken = false;

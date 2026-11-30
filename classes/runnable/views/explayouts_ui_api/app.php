@@ -69,7 +69,8 @@ class App extends \Exponential\Runnable\ModuleView
 
         if ( $apiPath === 'layouts/form/create' )
         {
-            $tpl->setVariable( 'layout_types', \expLayoutsLayoutType::getAvailableTypes() );
+            // the types of the group the editor was opened for (?group=mail: the mail layout types)
+            $tpl->setVariable( 'layout_types', \expLayoutsLayoutType::getAvailableTypes( \expLayoutsUIApplicationApi::pageGroup( $_GET ) ?: 'site' ) );
             $tpl->setVariable( 'action_url', $expLayoutsUrl( '/explayouts_ui_api/app/api/layouts' ) );
 
             $Result = array();
@@ -386,6 +387,8 @@ class App extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'page_title', 'Exponential Layouts' );
         $tpl->setVariable( 'ezxform_token', \ezxFormToken::getToken() );
         $tpl->setVariable( 'return_to', $returnTo );
+        // the group the page was opened for (?group=mail), which its requests for lists carry (explayoutsGroupUrl())
+        $tpl->setVariable( 'editor_group', \expLayoutsUIApplicationApi::pageGroup( $_GET ) );
 
         $Result = array();
         $Result['pagelayout'] = false;
