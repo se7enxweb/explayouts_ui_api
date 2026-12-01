@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.3.41 (2026-12-01)
 
-- Added: The layout group `mail` of explayouts (the release after 1.4.53) in the editor: `group=mail` lists the mail layouts, mail
+- Added: The layout group `mail` of explayouts (1.4.54 or later) in the editor: `group=mail` lists the mail layouts, mail
   layout types and shared mail layouts; without `group` the lists hold none of them, as before. The block types, the
   layout types and the shared layouts follow the layout the editor opens (a mail layout gets the mail lists), and the
   page asks for them with `?layout=<id>` of its route.

@@ -168,7 +168,7 @@ See [doc/USAGE.md](doc/USAGE.md) for exhaustive scenarios: every endpoint with r
 Mail layouts in the editor
 --------------------------
 
-With an explayouts that has the mail group (the release after 1.4.53) the layouts have a third group, `mail` (layout types with `Group=mail`; the blocks
+With an explayouts that has the mail group (1.4.54 or later) the layouts have a third group, `mail` (layout types with `Group=mail`; the blocks
 of `[MailBlockSettings]` with a mail rendering in `[MailBlock_<identifier>]`, see explayouts' doc/mail-layouts.md).
 The editor shows one group at a time, `site` when nothing else is asked for:
 
