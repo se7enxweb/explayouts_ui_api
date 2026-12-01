@@ -858,6 +858,16 @@ class expLayoutsUIApplicationApi
         $id = isset( $parts[$blocksIndex + 1] ) ? (int)$parts[$blocksIndex + 1] : 0;
         $method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( $_SERVER['REQUEST_METHOD'] ) : 'GET';
 
+        if ( $method === 'POST' && $id > 0 && !isset( $parts[$blocksIndex + 2] ) )
+        {
+            $data = self::requestData();
+            if ( isset( $data['parent_block_id'] ) && (int)$data['parent_block_id'] === $id
+                 && ( isset( $data['definition_identifier'] ) || isset( $data['block_type'] ) ) )
+            {
+                $id = 0;
+            }
+        }
+
         if ( $method === 'POST' && $id === 0 )
         {
             $data = self::requestData();
@@ -1540,7 +1550,7 @@ class expLayoutsUIApplicationApi
                     $style = 'flex:1';
                 }
 
-                $content .= '<div class="column-placeholder" data-placeholder="' . $identifier . '" style="' . $style . ';"></div>';
+                $content .= '<div class="column-placeholder" data-placeholder="' . $identifier . '" data-receiver style="' . $style . ';"></div>';
             }
 
             $content .= '</div>';
