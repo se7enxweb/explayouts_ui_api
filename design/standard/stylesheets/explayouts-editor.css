@@ -6,12 +6,46 @@
    does not follow the browser's light or dark preference, so every token has one value, and the dark scheme of the
    browser shows the same, checked colours. Every text pair below reaches at least 4.5:1 (WCAG 2 AA). */
 :root {
-    --exp-le-accent: #1f63d6;          /* links, the primary button, the selected block: 5.5:1 on white, 5.1:1 on #f6f6f6 */
-    --exp-le-accent-hover: #1a54b8;
-    --exp-le-on-accent: #fff;          /* text on the accent: 5.5:1 */
-    --exp-le-muted: #6b6b6b;           /* secondary text on the canvas: 5.3:1 on white, 4.9:1 on #f6f6f6 */
-    --exp-le-on-dark-muted: #c8c8c8;   /* secondary text on the dark panels: 5.3:1 on #4a4a4a, 6.2:1 on #404040 */
-    --exp-le-focus: #8ab4ff;           /* the focus ring around a control on the dark panels */
+    --exled-accent: #2563eb;           /* links, the primary button, the selected block: 5.2:1 on white */
+    --exled-accent-hover: #1d4ed8;
+    --exled-on-accent: #ffffff;        /* text on the accent: 5.2:1 */
+    --exled-muted: #475569;            /* secondary text on the canvas: 7.5:1 on white */
+    --exled-on-dark-muted: #cbd5e1;    /* secondary text on the dark panels: 5.6:1 on --exled-chrome-raised */
+    --exled-on-dark-faint: #94a3b8;    /* the idle icon of the mobile rail, the dashed borders on the dark panels */
+    --exled-focus: #93c5fd;            /* the focus ring around a control on the dark panels */
+    --exled-select: #3b82f6;           /* the highlighted option, the rail icon of a selected block */
+    --exled-selected-tint: #eff6ff;    /* the body of the selected block */
+    --exled-chrome: #334155;           /* sidebar, tab strip, the body and header strip of a container */
+    --exled-chrome-raised: #475569;    /* the pressed rail tool, an input's hover, the icon of an editable value */
+    --exled-control: #64748b;          /* inputs, selects and browse fields on the dark panels */
+    --exled-canvas: #ffffff;           /* the blocks' own surface */
+    --exled-canvas-ink: #1e293b;       /* text on it */
+    --exled-white: #ffffff;            /* text, borders and outlines on the dark chrome */
+    --exled-shade: #f1f5f9;            /* plain tint of a grid or list item on the canvas, where color-mix() is unknown */
+    --exled-placeholder: #e2e8f0;      /* the grey thumbnail and lines of a query's placeholder rows */
+    --exled-scrim: #000000;            /* base of the translucent shades, mixed with transparent where used */
+}
+/* The editor keeps one scheme in both modes (the dark chrome around a light canvas), so the dark values repeat the
+   light ones; they stand here so the palette rule "every own property has a dark value" holds. */
+html[data-a4-theme="dark"] {
+    --exled-accent: #2563eb;
+    --exled-accent-hover: #1d4ed8;
+    --exled-on-accent: #ffffff;
+    --exled-muted: #475569;
+    --exled-on-dark-muted: #cbd5e1;
+    --exled-on-dark-faint: #94a3b8;
+    --exled-focus: #93c5fd;
+    --exled-select: #3b82f6;
+    --exled-selected-tint: #eff6ff;
+    --exled-chrome: #334155;
+    --exled-chrome-raised: #475569;
+    --exled-control: #64748b;
+    --exled-canvas: #ffffff;
+    --exled-canvas-ink: #1e293b;
+    --exled-white: #ffffff;
+    --exled-shade: #f1f5f9;
+    --exled-placeholder: #e2e8f0;
+    --exled-scrim: #000000;
 }
 
 #ngc-size-warning { display: none !important; }
@@ -23,20 +57,20 @@
 .ui-sortable-handle, .ui-draggable-handle { touch-action: none; }
 /* Moving with the keyboard (module 139): the grips are buttons with a visible focus; what is picked up is outlined
    where it would be dropped; the live region and the hint are for screen readers only. */
-.exp-kbd-grip:focus-visible { outline: 2px solid var(--exp-le-accent); outline-offset: 2px; }
-.left-panel .add-block-btn.exp-kbd-grip:focus-visible { outline-color: var(--exp-le-focus); }
-.exp-kbd-grabbed { outline: 2px dashed var(--exp-le-accent); outline-offset: 2px; }
-[data-receiver] .add-block-btn.exp-kbd-grabbed { background: var(--exp-le-accent); color: var(--exp-le-on-accent); }
+.exp-kbd-grip:focus-visible { outline: 2px solid var(--exled-accent); outline-offset: 2px; }
+.left-panel .add-block-btn.exp-kbd-grip:focus-visible { outline-color: var(--exled-focus); }
+.exp-kbd-grabbed { outline: 2px dashed var(--exled-accent); outline-offset: 2px; }
+[data-receiver] .add-block-btn.exp-kbd-grabbed { background: var(--exled-accent); color: var(--exled-on-accent); }
 .exp-kbd-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .zone { min-height: 80px; position: relative; }
-.zone::before { content: attr(data-zone); display: block; color: var(--exp-le-on-dark-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 8px; pointer-events: none; }
+.zone::before { content: attr(data-zone); display: block; color: var(--exled-on-dark-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; padding: 4px 8px; pointer-events: none; }
 .zone-body { min-height: 60px; }
-.block-content { background: #fff; color: #333; padding: 8px; }
+.block-content { background: var(--exled-canvas); color: var(--exled-canvas-ink); padding: 8px; }
 .block-items { margin: 0; padding-left: 1.2em; }
-.block-items li { background: #fff; color: #333; padding: 2px 0; }
-.block-empty { color: var(--exp-le-muted); font-style: italic; margin: 0; }
-#ng-cancel-link:not(.btn) { position: fixed; top: 10px; right: 10px; z-index: 10000; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.6rem 1rem; border-radius: 4px; background: #2563eb; color: #fff; font-family: Roboto, Helvetica Neue, sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; line-height: 1; cursor: pointer; border: 0; }
-#ng-cancel-link:not(.btn):hover { background: #1d4ed8; }
+.block-items li { background: var(--exled-canvas); color: var(--exled-canvas-ink); padding: 2px 0; }
+.block-empty { color: var(--exled-muted); font-style: italic; margin: 0; }
+#ng-cancel-link:not(.btn) { position: fixed; top: 10px; right: 10px; z-index: 10000; display: inline-flex; align-items: center; gap: 0.25rem; padding: 0.6rem 1rem; border-radius: 4px; background: var(--exled-accent); color: var(--exled-on-accent); font-family: Roboto, Helvetica Neue, sans-serif; font-size: 0.875rem; font-weight: 500; text-decoration: none; line-height: 1; cursor: pointer; border: 0; }
+#ng-cancel-link:not(.btn):hover { background: var(--exled-accent-hover); }
 /* placed next to the modal's primary button by app.tpl's script */
 #ng-cancel-link.btn { margin-right: 8px; }
 
@@ -48,8 +82,9 @@
 [data-block] .grid-row { display: flex; flex-wrap: wrap; margin: -1px; }
 [data-block] .grid-row .grid-item {
     padding: .5rem .5rem 0;
-    background: rgba(0,0,0,.035);
-    border: 1px solid #fff;
+    background: var(--exled-shade);
+    background: color-mix(in srgb, var(--exled-scrim) 3.5%, transparent);
+    border: 1px solid var(--exled-white);
     font-size: .75em;
     word-break: break-word;
     box-sizing: border-box;
@@ -67,7 +102,8 @@
 [data-block] .grid-row .grid-item.cols-11 { flex-basis: 9.0909%; }
 [data-block] .grid-row .grid-item.cols-12 { flex-basis: 8.3333%; }
 [data-block] .list-row .list-item {
-    background: rgba(0,0,0,.035);
+    background: var(--exled-shade);
+    background: color-mix(in srgb, var(--exled-scrim) 3.5%, transparent);
     padding: .5rem;
     margin: .125rem 0;
     font-size: .75em;
@@ -88,12 +124,12 @@
 [data-block] .grid-row .name p,
 [data-block] .list-row .name p { margin: 0; }
 [data-block] .grid-row .name a,
-[data-block] .list-row .name a { color: var(--exp-le-accent); text-decoration: none; }
+[data-block] .list-row .name a { color: var(--exled-accent); text-decoration: none; }
 [data-block] .grid-row .name a:hover,
 [data-block] .list-row .name a:hover { text-decoration: underline; }
 [data-block] .grid-row .value-type,
 [data-block] .list-row .value-type {
-    color: var(--exp-le-muted);
+    color: var(--exled-muted);
     font-style: italic;
     margin-bottom: .5em;
     clear: both;
@@ -107,18 +143,22 @@
    [data-block] wrapper (block view editing_mark / editing_unmark).
    The bundled stylesheet only recolours a 1px border and the header
    strip, which is easy to lose on a busy canvas - and for container
-   blocks it recolours the border to the same #383838 as their own
+   blocks it recolours the border to the same dark colour as their own
    background, so a selected container showed no change at all.
    These rules add a subtle tint, a clear 2px ring and a left accent
    bar, and give containers the same accent. */
 [data-block] { transition: box-shadow .12s ease, background-color .12s ease; }
 
 /* Hover affordance, deliberately weaker than the selected state. */
-[data-block]:not(.editing):hover { box-shadow: 0 0 0 1px rgba(42,114,239,.35); }
+[data-block]:not(.editing):hover {
+    box-shadow: 0 0 0 1px var(--exled-focus);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--exled-accent) 35%, transparent);
+}
 
 [data-block].editing {
-    background-color: #f2f7ff;
-    box-shadow: 0 0 0 2px var(--exp-le-accent), 0 3px 12px rgba(42,114,239,.16);
+    background-color: var(--exled-selected-tint);
+    box-shadow: 0 0 0 2px var(--exled-accent);
+    box-shadow: 0 0 0 2px var(--exled-accent), 0 3px 12px color-mix(in srgb, var(--exled-accent) 16%, transparent);
 }
 /* .block-content is given a hard white background above; let the tint show. */
 [data-block].editing > .block-content { background: transparent; }
@@ -129,7 +169,7 @@
     position: absolute;
     left: 0; top: 0; bottom: 0;
     width: 3px;
-    background: var(--exp-le-accent);
+    background: var(--exled-accent);
     pointer-events: none;
 }
 
@@ -137,19 +177,20 @@
    container from a leaf block - so only the ring, the accent bar and
    the header carry the selection here. */
 [data-block][data-container].editing {
-    background-color: #383838;
-    box-shadow: 0 0 0 2px var(--exp-le-accent), 0 3px 12px rgba(42,114,239,.22);
+    background-color: var(--exled-chrome);
+    box-shadow: 0 0 0 2px var(--exled-accent);
+    box-shadow: 0 0 0 2px var(--exled-accent), 0 3px 12px color-mix(in srgb, var(--exled-accent) 22%, transparent);
 }
-[data-block][data-container].editing > .block-header { background: var(--exp-le-accent); color: var(--exp-le-on-accent); }
+[data-block][data-container].editing > .block-header { background: var(--exled-accent); color: var(--exled-on-accent); }
 
 /* A nested block that is not itself selected keeps its own background. */
-[data-block].editing [data-block]:not(.editing) { background-color: #fff; }
-[data-block].editing [data-block]:not(.editing) > .block-content { background: #fff; }
+[data-block].editing [data-block]:not(.editing) { background-color: var(--exled-canvas); }
+[data-block].editing [data-block]:not(.editing) > .block-content { background: var(--exled-canvas); }
 
 /* Right sidebar / query browser styles to match Nexus */
 #aside-tabs {
-    background: #404040;
-    color: #fff;
+    background: var(--exled-chrome);
+    color: var(--exled-white);
     padding: 15px;
     font-size: 16px;
     box-sizing: border-box;
@@ -159,7 +200,7 @@
     font-weight: 400;
     margin: 16px 0 12px;
     text-transform: uppercase;
-    color: var(--exp-le-on-dark-muted);
+    color: var(--exled-on-dark-muted);
 }
 #aside-tabs .aside-tab-control {
     list-style-type: none;
@@ -176,8 +217,8 @@
     justify-content: center;
     text-align: center;
     font-size: 14px;
-    border: 1px solid #fff;
-    color: #fff;
+    border: 1px solid var(--exled-white);
+    color: var(--exled-white);
     width: 100%;
     padding: 9px 4px;
     display: flex;
@@ -191,9 +232,9 @@
     border-radius: 0 2px 2px 0;
 }
 #aside-tabs .aside-tab-control li.active a {
-    background: #fff;
+    background: var(--exled-white);
     border: 0;
-    color: #404040;
+    color: var(--exled-chrome);
 }
 
 #aside-tabs .tab-pane {
@@ -206,13 +247,14 @@
 #aside-tabs .sidebar-panel + .sidebar-panel {
     margin-top: 8px;
     padding-top: 8px;
-    border-top: 1px solid hsla(0, 0%, 100%, .2);
+    border-top: 1px solid var(--exled-chrome-raised);
+    border-top: 1px solid color-mix(in srgb, var(--exled-white) 20%, transparent);
 }
 
 #aside-tabs .layouts-form,
 #aside-tabs .query-form,
 #aside-tabs .content-form {
-    color: #fff;
+    color: var(--exled-white);
 }
 
 #aside-tabs .row-input,
@@ -224,7 +266,7 @@
     display: block;
     font-weight: 400;
     font-size: 12px;
-    color: var(--exp-le-on-dark-muted);
+    color: var(--exled-on-dark-muted);
     margin: 0 0 4px;
 }
 
@@ -243,16 +285,18 @@
     height: 36px;
     font-size: 12px;
     margin: 0 0 16px;
-    background: #666;
-    color: #fff;
+    background: var(--exled-control);
+    color: var(--exled-white);
     box-sizing: border-box;
     appearance: none;
     -webkit-appearance: none;
 }
 #aside-tabs select {
-    background: #666 url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIiIGhlaWdodD0iOCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLW1pdGVybGltaXQ9IjEuNDEiPjxwYXRoIGQ9Ik01LjUzIDcuNDlMLjIgMi4xNWEuNjYuNjYgMCAwIDEgMC0uOTNMLjgyLjU5YS42Ni42NiAwIDAgMS45MyAwTDYgNC44MiAxMC4yNS42YS42Ni42NiAwIDAxLjkzIDBsLjYzLjYzYy4yNS4yNS4yNS42NyAwIC45M0w2LjQ3IDcuNDlhLjY2LjY2IDAgMDEtLjk0IDB6IiBmaWxsPSIjZmZmIiBmaWxsLXJ1bGU9Im5vbnplcm8iLz48L3N2Zz4=') no-repeat;
-    background-position: right 8px center;
-    background-size: 13px auto;
+    /* the arrow: two triangles drawn with gradients, so it takes the colour of the white token */
+    background:
+        linear-gradient(45deg, transparent 50%, var(--exled-white) 50%) calc(100% - 17px) 50% / 6px 6px no-repeat,
+        linear-gradient(135deg, var(--exled-white) 50%, transparent 50%) calc(100% - 11px) 50% / 6px 6px no-repeat,
+        var(--exled-control);
     padding-right: 36px;
     cursor: pointer;
 }
@@ -266,8 +310,8 @@
 #aside-tabs select optgroup,
 #aside-tabs select[multiple] option,
 #aside-tabs select[multiple] optgroup {
-    color: #fff;
-    background: #666;
+    color: var(--exled-white);
+    background: var(--exled-control);
 }
 #aside-tabs select[multiple] option {
     padding: 2px 12px;
@@ -282,7 +326,7 @@
 #aside-tabs select option:hover,
 #aside-tabs select[multiple] option:checked,
 #aside-tabs select[multiple] option:hover {
-    background: #4a90e2;
+    background: var(--exled-select);
 }
 #aside-tabs select option.hidden,
 #aside-tabs select[multiple] option.hidden {
@@ -298,7 +342,7 @@
     font-size: 10px;
     font-style: italic;
     margin: -12px 0 19px;
-    color: var(--exp-le-on-dark-muted);
+    color: var(--exled-on-dark-muted);
 }
 
 /* Checkboxes */
@@ -313,7 +357,7 @@
     margin: 0 0 8px;
     cursor: pointer;
     font-size: 12px;
-    color: var(--exp-le-on-dark-muted);
+    color: var(--exled-on-dark-muted);
     line-height: 1.4;
 }
 #aside-tabs input[type="checkbox"] + label::before {
@@ -321,7 +365,7 @@
     font-family: 'Material Icons';
     font-size: 24px;
     position: absolute;
-    color: #fff;
+    color: var(--exled-white);
     left: 0;
     top: .2em;
     font-weight: normal;
@@ -355,7 +399,7 @@
     display: block;
     margin: 0 0 16px;
     text-transform: uppercase;
-    color: #fff;
+    color: var(--exled-white);
     text-decoration: none;
 }
 #aside-tabs .toggle-link::after {
@@ -382,7 +426,7 @@
 #aside-tabs .input-browse {
     display: flex;
     align-items: center;
-    background: #666;
+    background: var(--exled-control);
     border-radius: 2px;
     height: 36px;
     margin: 0 0 16px;
@@ -396,30 +440,30 @@
     justify-content: center;
     width: 40px;
     height: 36px;
-    color: #fff;
+    color: var(--exled-white);
     text-decoration: none;
     cursor: pointer;
-    background: #666;
-    border-right: 1px solid #404040;
+    background: var(--exled-control);
+    border-right: 1px solid var(--exled-chrome);
     border-radius: 2px 0 0 2px;
 }
 #aside-tabs .input-browse .js-clear:hover {
-    background: #595959;
+    background: var(--exled-chrome-raised);
 }
 #aside-tabs .input-browse .js-trigger {
     order: 1;
     flex: 1;
     display: flex;
     align-items: center;
-    color: #fff;
+    color: var(--exled-white);
     text-decoration: none;
     height: 36px;
     font-size: 12px;
-    background: #666;
+    background: var(--exled-control);
     border-radius: 0 2px 2px 0;
 }
 #aside-tabs .input-browse .js-trigger:hover {
-    background: #595959;
+    background: var(--exled-chrome-raised);
 }
 #aside-tabs .input-browse .js-name {
     flex: 1;
@@ -430,12 +474,12 @@
 }
 #aside-tabs .input-browse .material-icons {
     font-size: 20px;
-    color: #fff;
+    color: var(--exled-white);
     pointer-events: none;
     padding: 0 8px;
 }
 #aside-tabs .input-browse.item-empty .js-trigger {
-    color: #bbb;
+    color: var(--exled-on-dark-muted);
 }
 #aside-tabs .input-browse.item-empty .js-clear {
     display: none;
@@ -446,28 +490,29 @@
     display: block;
     margin: -12px 0 16px;
     padding: 8px 12px;
-    border: 1px dashed #9b9b9b;
+    border: 1px dashed var(--exled-on-dark-faint);
     border-radius: 2px;
     text-align: center;
     font-size: 11px;
     line-height: 1.4;
     text-transform: uppercase;
     cursor: pointer;
-    color: #fff;
+    color: var(--exled-white);
     text-decoration: none;
 }
 .js-view-cms:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--exled-chrome-raised);
+    background: color-mix(in srgb, var(--exled-white) 5%, transparent);
     text-decoration: none;
 }
 
 /* Xeditable current value display */
 #aside-tabs .xeditable .js-edit {
     margin: 0 0 16px;
-    background: #666;
+    background: var(--exled-control);
     height: 36px;
     font-size: 12px;
-    color: #fff;
+    color: var(--exled-white);
     display: flex;
     align-items: center;
     text-decoration: none;
@@ -475,7 +520,7 @@
     padding: 0;
 }
 #aside-tabs .xeditable .js-edit:hover {
-    background: #595959;
+    background: var(--exled-chrome-raised);
 }
 #aside-tabs .xeditable .js-edit .text {
     flex: 1;
@@ -485,10 +530,10 @@
     white-space: nowrap;
 }
 #aside-tabs .xeditable .js-edit .icon {
-    background: #595959;
+    background: var(--exled-chrome-raised);
     padding: 0 24px;
     border-radius: 0 2px 2px 0;
-    color: #fff;
+    color: var(--exled-white);
     display: flex;
     align-items: center;
     height: 36px;
@@ -501,13 +546,13 @@
 /* Add items button */
 #aside-tabs .add-items {
     margin: 0 0 24px;
-    border: 1px dashed #9b9b9b;
+    border: 1px dashed var(--exled-on-dark-faint);
     text-align: center;
     font-size: 10px;
     line-height: 36px;
     text-transform: uppercase;
     cursor: pointer;
-    color: #fff;
+    color: var(--exled-white);
     display: block;
     /* a <button>: as wide as the panel, without the button look of the browser */
     width: 100%;
@@ -517,11 +562,12 @@
     border-radius: 0;
 }
 #aside-tabs .add-items:hover {
-    background: rgba(255, 255, 255, 0.05);
+    background: var(--exled-chrome-raised);
+    background: color-mix(in srgb, var(--exled-white) 5%, transparent);
     text-decoration: none;
 }
 #aside-tabs .add-items:focus-visible {
-    outline: 2px solid #fff;
+    outline: 2px solid var(--exled-white);
     outline-offset: 2px;
 }
 
@@ -537,30 +583,30 @@
 .ngc .layout-type .layout-type-item input[type='radio']:checked + label,
 .ngc .modal-content input[type='checkbox']:checked + label::before,
 .ngc .modal-content input[type='radio']:checked + label::before {
-    color: var(--exp-le-accent);
+    color: var(--exled-accent);
 }
 .ngc .btn-primary {
-    background: var(--exp-le-accent);
-    border-color: var(--exp-le-accent);
-    color: var(--exp-le-on-accent);
+    background: var(--exled-accent);
+    border-color: var(--exled-accent);
+    color: var(--exled-on-accent);
 }
 .ngc .btn-primary:hover,
 .ngc .btn-primary:focus {
-    background: var(--exp-le-accent-hover);
-    border-color: var(--exp-le-accent-hover);
-    color: var(--exp-le-on-accent);
+    background: var(--exled-accent-hover);
+    border-color: var(--exled-accent-hover);
+    color: var(--exled-on-accent);
 }
 [data-block].editing,
 [data-block].editing:hover,
 [data-block].ui-sortable-helper,
 [data-block]:hover {
-    border-color: var(--exp-le-accent);
+    border-color: var(--exled-accent);
 }
 [data-block].editing > .block-header,
 [data-block].editing:hover > .block-header,
 [data-block].ui-sortable-helper > .block-header {
-    background: var(--exp-le-accent);
-    color: var(--exp-le-on-accent);
+    background: var(--exled-accent);
+    color: var(--exled-on-accent);
 }
 /* the block's type and template name in its header, on the canvas */
 [data-block] .block-header,
@@ -568,7 +614,7 @@
 .list-row .value-type,
 .item-panel .controls,
 .item-panel .status-icon {
-    color: var(--exp-le-muted);
+    color: var(--exled-muted);
 }
 /* the block palette, the left toolbar and the sidebar's labels, on the dark panels */
 .left-toolbar,
@@ -576,16 +622,16 @@
 .left-toolbar-panels .left-panel .close-panel,
 .app-header .layout-name .show-form i,
 #sidebar section label {
-    color: var(--exp-le-on-dark-muted);
+    color: var(--exled-on-dark-muted);
 }
 .add-block-btn:hover {
-    color: var(--exp-le-on-accent);
+    color: var(--exled-on-accent);
 }
 /* the sidebar's tabs (role tablist/tab): a visible focus, the selected tab keeps its look */
 #aside-tabs .aside-tab-control li a:focus-visible,
 .left-toolbar .button:focus-visible,
 .left-toolbar-panels .left-panel .panel-content:focus-visible {
-    outline: 2px solid var(--exp-le-focus);
+    outline: 2px solid var(--exled-focus);
     outline-offset: 2px;
 }
 
@@ -597,8 +643,8 @@
 
 /* Placeholder rows of a query on the page the layout is shown on (contextualQueryPlaceholders()), as in the reference
    editor: a grey thumbnail and two grey lines per item */
-.contextual-placeholder-row { display: flex; align-items: center; gap: .75rem; padding: .375rem; margin-bottom: 2px; background: #f4f4f4; }
-.contextual-placeholder-row .image { flex: 0 0 4rem; height: 2.25rem; background: #dedede; }
+.contextual-placeholder-row { display: flex; align-items: center; gap: .75rem; padding: .375rem; margin-bottom: 2px; background: var(--exled-shade); }
+.contextual-placeholder-row .image { flex: 0 0 4rem; height: 2.25rem; background: var(--exled-placeholder); }
 .contextual-placeholder-row .lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: .5rem; }
-.contextual-placeholder-row .lines span { display: block; height: .5rem; background: #dedede; }
+.contextual-placeholder-row .lines span { display: block; height: .5rem; background: var(--exled-placeholder); }
 .contextual-placeholder-row .lines span + span { width: 98%; }

@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#383838">
+    <meta name="theme-color" content="#334155">
 
     <meta name="explayouts-route-prefix" content="{$route_prefix|wash()}">
     <meta name="explayouts-base-path" content="{$base_path|wash()}">
@@ -18,7 +18,7 @@
     <link rel="icon" type="image/png" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/favicon-32x32.png'|ezroot('no')}" sizes="32x32">
     <link rel="icon" type="image/png" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/favicon-16x16.png'|ezroot('no')}" sizes="16x16">
     <link rel="manifest" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/manifest.json'|ezroot('no')}">
-    <link rel="mask-icon" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/safari-pinned-tab.svg'|ezroot('no')}" color="#a477fc">
+    <link rel="mask-icon" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/safari-pinned-tab.svg'|ezroot('no')}" color="#a78bfa">
     <link rel="shortcut icon" href="{'/extension/explayouts_ui_api/design/standard/images/favicon/favicon.ico'|ezroot('no')}">
     <meta name="msapplication-config" content="{'/extension/explayouts_ui_api/design/standard/images/favicon/browserconfig.xml'|ezroot('no')}">
     <meta name="theme-color" content="#ffffff">

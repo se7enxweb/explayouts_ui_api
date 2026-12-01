@@ -61,7 +61,7 @@ class EditorAccessibilityTest extends TestCase
         $this->assertStringContainsString( "<link rel=\"stylesheet\" href=\"{'stylesheets/explayouts-editor.css'|ezdesign('no')}\">", $tpl );
         $this->assertGreaterThan( strpos( $tpl, 'explayouts-tiptap.css' ), strpos( $tpl, 'explayouts-editor.css' ), 'the editor CSS comes last' );
         $css = self::read( 'design/standard/stylesheets/explayouts-editor.css' );
-        foreach ( array( '--exp-le-accent: #1f63d6', '--exp-le-on-accent: #fff', '--exp-le-muted: #6b6b6b', '--exp-le-on-dark-muted: #c8c8c8' ) as $token )
+        foreach ( array( '--exled-accent: #2563eb', '--exled-on-accent: #ffffff', '--exled-muted: #475569', '--exled-on-dark-muted: #cbd5e1' ) as $token )
             $this->assertStringContainsString( $token, $css );
         // the colours below 4.5:1 that netgen-layouts.css drew are not used for text any more
         $this->assertDoesNotMatchRegularExpression( '~(?<![-\w])color:\s*#(2a72ef|8c8c8c|9c9c9c|9b9b9b|a6a6a6)\b~i', $css );
@@ -80,7 +80,7 @@ class EditorAccessibilityTest extends TestCase
         $api = self::read( 'classes/explayoutsuiapplicationapi.php' );
         $this->assertStringContainsString( '<p class="block-empty">No content</p>', $api );
         $this->assertStringNotContainsString( 'color:#888', $api );
-        $this->assertStringContainsString( '.block-empty { color: var(--exp-le-muted);', self::read( 'design/standard/stylesheets/explayouts-editor.css' ) );
+        $this->assertStringContainsString( '.block-empty { color: var(--exled-muted);', self::read( 'design/standard/stylesheets/explayouts-editor.css' ) );
     }
 
     public function testTheNewTextsAreHandedOverAndTranslated()
