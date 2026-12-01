@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Leagan amach ríomhphoist: ní chuirtear i bhfeidhm é ar leathanaigh</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Rialacha</translation>
     </message>

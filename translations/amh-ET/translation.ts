@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>የመልእክት አቀማመጥ፦ በገጾች ላይ አይተገበርም</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>ደንቦች</translation>
     </message>

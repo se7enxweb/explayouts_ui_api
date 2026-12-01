@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Mail layout: dili gigamit sa mga panid</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Mga lagda</translation>
     </message>

@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Cynllun e-bost: nid yw'n cael ei gymhwyso i dudalennau</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Rheolau</translation>
     </message>

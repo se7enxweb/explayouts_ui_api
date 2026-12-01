@@ -165,6 +165,35 @@ Modifying requests must carry the eZ form token, either as an `X-CSRF-Token` HTT
 
 See [doc/USAGE.md](doc/USAGE.md) for exhaustive scenarios: every endpoint with request/response bodies, a complete curl session, the HTML form fragment flow, implementation notes, and the full customization guide covering the settings layer (INI cascade — everything the API exposes is defined in `explayouts.ini` and overridable without code changes; access control via module policies), the template layer (design override cascade for `app.tpl` and the form templates — the supported way to swap CSS/JS bundles) and the PHP layer (building against the JSON contract, adding block parameters via handlers, custom read-only JSON views).
 
+Mail layouts in the editor
+--------------------------
+
+With an explayouts that has the mail group (the release after 1.4.53) the layouts have a third group, `mail` (layout types with `Group=mail`; the blocks
+of `[MailBlockSettings]` with a mail rendering in `[MailBlock_<identifier>]`, see explayouts' doc/mail-layouts.md).
+The editor shows one group at a time, `site` when nothing else is asked for:
+
+- `GET app/api/layouts?group=mail`, `app/api/config/layout_types?group=mail`, `app/api/layouts/shared?group=mail`:
+  the mail layouts, the mail layout types, the shared mail layouts. Without `group` the lists hold no mail layout and
+  no mail type, as before. `group` takes `site`, `admin`, `mail` or `all`; any other value is `site`.
+- The block types (`config/block_types?layout=<id>`), the layout types and the shared layouts follow the layout the
+  editor opens: for a mail layout the mail lists, whatever `group` says. The page passes `?layout=<id>` of its route
+  with these requests (`explayoutsGroupUrl()` in `javascript/explayouts-app-head.js`).
+- A mail layout offers only the blocks with a mail rendering and, per block, the view types offered for mail
+  (`[MailBlock_<identifier>] ViewTypes[]`); a site layout never offers a block made for mails only (`Group=mail`),
+  nor an admin block. Adding a block a layout does not offer is refused with 422 ("This block type is not offered in
+  this layout."), and a view type not offered is refused as an unknown one.
+- `GET app/api/rules` lists a rule that names a mail layout with the site's rules and with `"applicable": false`:
+  the resolver never draws a mail layout for a page. The rules page marks it.
+- The editor's page takes `?group=mail` (`app?group=mail&return_to=<path>#layout/<id>`): its lists ask for that
+  group, and the new layout form offers the mail types. `return_to` is where the editor returns to (Cancel, Publish,
+  Discard): only a path of this installation (`/...`, not `//host`, `/\host`, a scheme or control characters) is
+  taken; anything else is ignored.
+
+An extension that opens the editor for a mail layout links to
+`/explayouts_ui_api/app?group=mail&return_to=<its own path>#layout/<layout id>` (through `ezurl`, so the siteaccess
+prefix is kept). With an explayouts that knows no mail group, nothing is offered for mail and the site lists are as
+before; an extension checks `defined( 'expLayoutsLayoutType::GROUP_MAIL' )` before it creates a mail layout.
+
 The app bundle and its patches
 ------------------------------
 

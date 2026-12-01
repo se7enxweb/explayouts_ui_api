@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Co-dhealbhachd puist: cha tèid a cur an sàs air duilleagan</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Riaghailtean</translation>
     </message>

@@ -279,7 +279,10 @@ class GalleryBlockPreviewTest extends TestCase
 
     public function testANewBlockGetsTheFirstViewTypeOfItsDefinition()
     {
+        // of the view types the layout offers: all of the definition's, in a mail layout those offered for mail
+        // (MailGroupTest::testViewTypesForMail)
         $source = file_get_contents( dirname( __DIR__ ) . '/classes/explayoutsuiapplicationapi.php' );
-        $this->assertMatchesRegularExpression( "/\\\$block->setAttribute\\( 'view_type', \\(string\\)reset\\( \\\$blockInfo\\['view_types'\\] \\) \\);/", $source );
+        $this->assertSame( 2, substr_count( $source, "\$offered = self::viewTypesInLayout( \$definitionIdentifier, \$blockInfo['view_types'], \$layoutId );\n"
+            . "                \$block->setAttribute( 'view_type', (string)reset( \$offered ) );" ), 'both ways of adding a block' );
     }
 }

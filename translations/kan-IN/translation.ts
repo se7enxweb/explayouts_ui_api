@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>ಮೇಲ್ ಲೇಔಟ್: ಪುಟಗಳಿಗೆ ಅನ್ವಯಿಸುವುದಿಲ್ಲ</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>ನಿಯಮಗಳು</translation>
     </message>

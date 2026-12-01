@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>د برېښنالیک ترتیب: پر پاڼو نه پلي کېږي</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>قاعدې</translation>
     </message>

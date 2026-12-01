@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>மின்னஞ்சல் தளவமைப்பு: பக்கங்களுக்குப் பொருந்தாது</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>விதிகள்</translation>
     </message>

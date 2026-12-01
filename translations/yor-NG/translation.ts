@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Ìṣètò lẹ́tà: a kò lò ó fún àwọn ojú ìwé</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Àwọn òfin</translation>
     </message>

@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Mpangilio wa barua: hautumiki kwa kurasa</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Kanuni</translation>
     </message>

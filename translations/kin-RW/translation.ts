@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Imiterere ya imeyili: ntikoreshwa ku mpapuro</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Amategeko</translation>
     </message>

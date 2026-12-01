@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Тарҳбандии мактуб: ба саҳифаҳо татбиқ намешавад</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Қоидаҳо</translation>
     </message>

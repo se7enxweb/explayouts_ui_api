@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>ମେଲ୍ ଲେଆଉଟ୍: ପୃଷ୍ଠାରେ ପ୍ରଯୁଜ୍ୟ ନୁହେଁ</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>ନିୟମାବଳୀ</translation>
     </message>

@@ -255,6 +255,10 @@
 <context>
     <name>design/standard/explayouts_ui_api/rules</name>
     <message>
+        <source>Mail layout: not applied to pages</source>
+        <translation>Postavitev e-pošte: ne uporablja se za strani</translation>
+    </message>
+    <message>
         <source>Rules</source>
         <translation>Pravila</translation>
     </message>

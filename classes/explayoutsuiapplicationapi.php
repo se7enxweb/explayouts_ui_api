@@ -162,14 +162,47 @@ class expLayoutsUIApplicationApi
     }
 
     /**
-     * Which group of layouts a list is about: 'site' (default), 'admin' or 'all'.
-     * The admin layouts are their own group in the editor: only listed when asked
-     * for, so the site's layout list never shows them and the other way round.
+     * Which group of layouts a list is about: 'site' (default), 'admin', 'mail' or 'all'.
+     * The admin and the mail layouts are groups of their own in the editor: only listed
+     * when asked for, so the site's layout list never shows them and the other way round.
      */
     protected static function requestedGroup()
     {
-        $group = isset( $_GET['group'] ) ? (string)$_GET['group'] : 'site';
-        return in_array( $group, array( 'site', 'admin', 'all' ), true ) ? $group : 'site';
+        $group = isset( $_GET['group'] ) && is_string( $_GET['group'] ) ? $_GET['group'] : 'site';
+        return in_array( $group, array( 'site', 'admin', 'mail', 'all' ), true ) ? $group : 'site';
+    }
+
+    /**
+     * The group of the lists the editor shows for the layout it opens (block types, layout types, shared layouts):
+     * the mail group when ?layout=<id> names a mail layout, whatever else the request says, so a mail layout is never
+     * offered web blocks; else requestedGroup().
+     */
+    protected static function editorGroup()
+    {
+        $layoutId = isset( $_GET['layout'] ) && is_scalar( $_GET['layout'] ) && ctype_digit( (string)$_GET['layout'] ) ? (int)$_GET['layout'] : 0;
+        if ( $layoutId > 0 && self::layoutGroupOfId( $layoutId ) === 'mail' )
+            return 'mail';
+        return self::requestedGroup();
+    }
+
+    /** The group of a layout ('site', 'admin' or 'mail'), 'site' for one that does not exist. */
+    protected static function layoutGroupOfId( $layoutId )
+    {
+        $layout = (int)$layoutId > 0 ? expLayoutsLayout::fetch( (int)$layoutId ) : false;
+        return $layout ? (string)expLayoutsLayoutType::getGroup( $layout->attribute( 'layout_type' ) ) : 'site';
+    }
+
+    /**
+     * The group the editor's page was opened for (?group=mail or admin), for the page's own requests; '' for the
+     * site, the default.
+     *
+     * @param array $query the query of the request ($_GET)
+     * @return string
+     */
+    public static function pageGroup( array $query )
+    {
+        $group = isset( $query['group'] ) && is_string( $query['group'] ) ? $query['group'] : '';
+        return in_array( $group, array( 'admin', 'mail' ), true ) ? $group : '';
     }
 
     protected static function layoutInGroup( $layout, $group )
@@ -186,6 +219,10 @@ class expLayoutsUIApplicationApi
         $layout = expLayoutsLayout::fetch( (int)$rule->attribute( 'layout_id' ) );
         if ( !$layout )
             return $group === 'site';
+        // a rule naming a mail layout is never applied (ruleToArray(): applicable false); it is listed with the
+        // site's rules, where rules are made, so it can be found and changed
+        if ( $group === 'site' && expLayoutsLayoutType::getGroup( $layout->attribute( 'layout_type' ) ) === 'mail' )
+            return true;
         return self::layoutInGroup( $layout, $group );
     }
 
@@ -233,7 +270,7 @@ class expLayoutsUIApplicationApi
     protected static function layoutTypes()
     {
         $types = array();
-        $group = self::requestedGroup();
+        $group = self::editorGroup();
         foreach ( expLayoutsLayoutType::getAvailableTypes( $group === 'all' ? false : $group ) as $type )
         {
             $info = expLayoutsLayoutType::getTypeInfo( $type['identifier'] );
@@ -400,6 +437,74 @@ class expLayoutsUIApplicationApi
         return (string)ezpI18n::tr( self::BLOCK_TYPE_NAME_CONTEXT, $name );
     }
 
+    /**
+     * The blocks the layouts of a group offer: explayouts' blocksForGroup() (mail: the blocks with a mail rendering;
+     * site: without admin and mail-only blocks; admin: without mail-only blocks); 'all' every block of the settings.
+     * With an explayouts that has no mail group, nothing for mail, and the site and admin lists leave out the blocks
+     * whose definition says Group=admin (site) or Group=mail, as before.
+     *
+     * @param string $group
+     * @return string[]
+     */
+    protected static function blockIdentifiersForGroup( $group )
+    {
+        if ( $group === 'all' )
+            return expLayoutsBlockHandlerFactory::getAvailableBlocks();
+        if ( method_exists( 'expLayoutsBlockHandlerFactory', 'blocksForGroup' ) )
+            return (array)expLayoutsBlockHandlerFactory::blocksForGroup( $group );
+        if ( $group === 'mail' )
+            return array();
+
+        $blockIni = self::blockSettings();
+        $blocks = array();
+        foreach ( expLayoutsBlockHandlerFactory::getAvailableBlocks() as $identifier )
+        {
+            $section = 'BlockDefinition_' . $identifier;
+            $blockGroup = $blockIni->hasVariable( $section, 'Group' ) ? $blockIni->variable( $section, 'Group' ) : '';
+            if ( $blockGroup === 'mail' || ( $group === 'site' && $blockGroup === 'admin' ) )
+                continue;
+            $blocks[] = $identifier;
+        }
+        return $blocks;
+    }
+
+    /**
+     * The view types a block of the definition offers in a layout: in a mail layout those explayouts offers for mail
+     * (mailViewTypes(): [MailBlock_<identifier>] ViewTypes[]), else $viewTypes, the definition's own.
+     *
+     * @param string $definitionIdentifier
+     * @param array $viewTypes the view types of the definition
+     * @param int $layoutId 0 for none
+     * @return array
+     */
+    public static function viewTypesInLayout( $definitionIdentifier, array $viewTypes, $layoutId )
+    {
+        if ( (int)$layoutId <= 0 || !method_exists( 'expLayoutsBlockHandlerFactory', 'mailViewTypes' )
+             || self::layoutGroupOfId( (int)$layoutId ) !== 'mail' )
+            return $viewTypes;
+        $mail = array_values( (array)expLayoutsBlockHandlerFactory::mailViewTypes( (string)$definitionIdentifier ) );
+        return empty( $mail ) ? $viewTypes : $mail;
+    }
+
+    /**
+     * The answer that refuses adding a block of the definition to the layout, null when it may be added: a mail
+     * layout takes only blocks with a mail rendering, any other layout no mail-only block (explayouts'
+     * allowedInGroup(); with an explayouts that has none, nothing is refused).
+     *
+     * @param string $definitionIdentifier
+     * @param expLayoutsLayout $layout
+     * @return array|null
+     */
+    public static function blockRefusal( $definitionIdentifier, $layout )
+    {
+        if ( !method_exists( 'expLayoutsBlockHandlerFactory', 'allowedInGroup' ) || !$layout )
+            return null;
+        $group = expLayoutsLayoutType::getGroup( $layout->attribute( 'layout_type' ) );
+        if ( expLayoutsBlockHandlerFactory::allowedInGroup( (string)$definitionIdentifier, $group ) )
+            return null;
+        return self::response( array( 'error' => 'This block type is not offered in this layout.' ), 422 );
+    }
+
     protected static function blockTypes()
     {
         $groupNames = array(
@@ -416,17 +521,10 @@ class expLayoutsUIApplicationApi
         $groups = array();
         $blockTypes = array();
 
-        foreach ( expLayoutsBlockHandlerFactory::getAvailableBlocks() as $identifier )
+        foreach ( self::blockIdentifiersForGroup( self::editorGroup() ) as $identifier )
         {
             $info = expLayoutsBlockHandlerFactory::getBlockInfo( $identifier );
             if ( !$info )
-                continue;
-
-            // Admin blocks (Group=admin) are for admin layouts only.
-            $blockIni = self::blockSettings();
-            if ( self::requestedGroup() === 'site'
-                && $blockIni->hasVariable( 'BlockDefinition_' . $identifier, 'Group' )
-                && $blockIni->variable( 'BlockDefinition_' . $identifier, 'Group' ) === 'admin' )
                 continue;
 
             $category = !empty( $info['category'] ) ? (string)$info['category'] : 'standard';
@@ -548,7 +646,8 @@ class expLayoutsUIApplicationApi
      */
     protected static function handleSharedLayouts()
     {
-        $group = self::requestedGroup();
+        // a zone of a mail layout links only to a shared mail layout (?layout=<id> of the layout the editor opens)
+        $group = self::editorGroup();
         $layouts = array();
         foreach ( expLayoutsLayout::fetchShared( 2 ) as $candidate )
         {
@@ -672,6 +771,9 @@ class expLayoutsUIApplicationApi
             if ( !$layout )
                 return self::response( array( 'error' => 'Layout not found.' ), 404 );
             $layoutId = (int)$layout->attribute( 'id' );
+            $refusal = self::blockRefusal( $definitionIdentifier, $layout );
+            if ( $refusal )
+                return $refusal;
 
             $parentBlockId = isset( $_POST['parent_block_id'] ) ? (int)$_POST['parent_block_id'] : 0;
             $parentPlaceholder = isset( $_POST['parent_placeholder'] ) ? trim( $_POST['parent_placeholder'] ) : '';
@@ -709,10 +811,13 @@ class expLayoutsUIApplicationApi
             // A new block gets the first view type of its definition, as a
             // block type of the reference does; 'default' is not among the
             // view types of e.g. the gallery blocks, so their Design tab showed
-            // none of them selected and the header read DEFAULT.
+            // none of them selected and the header read DEFAULT. In a mail layout the first one offered for mail.
             $blockInfo = expLayoutsBlockHandlerFactory::getBlockInfo( $definitionIdentifier );
             if ( is_array( $blockInfo ) && !empty( $blockInfo['view_types'] ) && is_array( $blockInfo['view_types'] ) )
-                $block->setAttribute( 'view_type', (string)reset( $blockInfo['view_types'] ) );
+            {
+                $offered = self::viewTypesInLayout( $definitionIdentifier, $blockInfo['view_types'], $layoutId );
+                $block->setAttribute( 'view_type', (string)reset( $offered ) );
+            }
             $requestedPosition = isset( $_POST['parent_position'] ) ? (int)$_POST['parent_position'] : null;
             $block->setAttribute( 'position', $requestedPosition === null ? 0 : $requestedPosition );
             if ( $parentBlockId > 0 )
@@ -768,6 +873,9 @@ class expLayoutsUIApplicationApi
             if ( !$layout )
                 return self::response( array( 'error' => 'Layout not found.' ), 404 );
             $layoutId = (int)$layout->attribute( 'id' );
+            $refusal = self::blockRefusal( $definitionIdentifier, $layout );
+            if ( $refusal )
+                return $refusal;
 
             $zoneObject = self::findZoneByIdentifier( $layoutId, $zoneIdentifier, (int)$layout->attribute( 'status' ) ) ?: null;
             if ( !$zoneObject )
@@ -797,10 +905,13 @@ class expLayoutsUIApplicationApi
                 $definitionIdentifier,
                 isset( $data['name'] ) ? trim( $data['name'] ) : ''
             );
-            // the first view type of its definition, as in handleBlocks()
+            // the first view type of its definition (in a mail layout, the first offered for mail), as in handleBlocks()
             $blockInfo = expLayoutsBlockHandlerFactory::getBlockInfo( $definitionIdentifier );
             if ( is_array( $blockInfo ) && !empty( $blockInfo['view_types'] ) && is_array( $blockInfo['view_types'] ) )
-                $block->setAttribute( 'view_type', (string)reset( $blockInfo['view_types'] ) );
+            {
+                $offered = self::viewTypesInLayout( $definitionIdentifier, $blockInfo['view_types'], $layoutId );
+                $block->setAttribute( 'view_type', (string)reset( $offered ) );
+            }
             $requestedPosition = isset( $data['parent_position'] ) ? (int)$data['parent_position'] : null;
             $block->setAttribute( 'status', (int)$layout->attribute( 'status' ) );
             $block->setAttribute( 'position', $requestedPosition === null ? 0 : $requestedPosition );
@@ -992,6 +1103,9 @@ class expLayoutsUIApplicationApi
                     $allowedViewTypes = is_array( $viewTypeInfo ) && isset( $viewTypeInfo['view_types'] ) && is_array( $viewTypeInfo['view_types'] )
                         ? $viewTypeInfo['view_types']
                         : array( 'default' );
+                    // in a mail layout only the view types offered for mail
+                    $allowedViewTypes = self::viewTypesInLayout( (string)$block->attribute( 'definition_identifier' ), $allowedViewTypes,
+                        (int)$block->attribute( 'layout_id' ) );
                     if ( $requestedViewType !== (string)$block->attribute( 'view_type' ) && !in_array( $requestedViewType, $allowedViewTypes, true ) )
                         return self::response( array( 'error' => 'Unknown view type for this block.' ), 400 );
                 }
@@ -2946,6 +3060,8 @@ class expLayoutsUIApplicationApi
         $definitionIdentifier = (string)$block->attribute( 'definition_identifier' );
         $blockInfo = expLayoutsBlockHandlerFactory::getBlockInfo( $definitionIdentifier );
         $viewTypes = is_array( $blockInfo ) && isset( $blockInfo['view_types'] ) ? $blockInfo['view_types'] : array( 'default' );
+        // a block of a mail layout offers the view types offered for mail
+        $viewTypes = self::viewTypesInLayout( $definitionIdentifier, $viewTypes, (int)$block->attribute( 'layout_id' ) );
 
         $handler = expLayoutsBlockHandlerFactory::get( $definitionIdentifier );
         $parameters = is_object( $handler ) ? $handler->getParameters() : array();
@@ -3283,6 +3399,8 @@ class expLayoutsUIApplicationApi
             'layout_id' => (int)$rule->attribute( 'layout_id' ),
             'priority' => (int)$rule->attribute( 'priority' ),
             'enabled' => (bool)$rule->attribute( 'enabled' ),
+            // false for a rule naming a mail layout: the resolver never draws a mail layout for a page
+            'applicable' => self::layoutGroupOfId( (int)$rule->attribute( 'layout_id' ) ) !== 'mail',
             'targets' => $targets,
             'conditions' => $conditions,
         );

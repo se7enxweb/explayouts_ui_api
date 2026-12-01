@@ -64,9 +64,10 @@ test( 'without jQuery: the page has none, and every flow does what the editor di
     // the Layouts dashboard's "new layout" form, asked for when the editor leaves after publish
     assert.deepEqual( s.unknownRequests.filter( ( r ) => r !== 'GET /app/layouts/form/create' ), [] );
 
-    // opening: the app's requests and what it draws
-    assert.deepEqual( s.openLayout.gets, [ P + '/config', P + '/layouts/shared', P + '/layouts/1?published=false&fallback=published',
-        P + '/config/layout_types', P + '/config/block_types?layout=1', P + '/eng/layouts/1/blocks' ] );
+    // opening: the app's requests and what it draws; the shared layouts and the layout types are asked for with the
+    // layout, for the lists of its group (explayoutsGroupUrl(), mail-group.test.mjs)
+    assert.deepEqual( s.openLayout.gets, [ P + '/config', P + '/layouts/shared?layout=1', P + '/layouts/1?published=false&fallback=published',
+        P + '/config/layout_types?layout=1', P + '/config/block_types?layout=1', P + '/eng/layouts/1/blocks' ] );
     assert.deepEqual( s.openLayout.blocks, [ 'top: Welcome', 'main: News' ] );
     assert.equal( s.openLayout.types.length, 3 );
     assert.equal( s.openLayout.title, 'Home page - Exponential Layouts' );
