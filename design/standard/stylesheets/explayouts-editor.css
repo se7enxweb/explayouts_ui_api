@@ -648,3 +648,14 @@ html[data-a4-theme="dark"] {
 .contextual-placeholder-row .lines { flex: 1 1 auto; display: flex; flex-direction: column; gap: .5rem; }
 .contextual-placeholder-row .lines span { display: block; height: .5rem; background: var(--exled-placeholder); }
 .contextual-placeholder-row .lines span + span { width: 98%; }
+
+/* The layout type choice of the "new layout" dialog (explayouts_ui_api/form_create.tpl, fetched into the editor's
+   modal); these rules were a <style> block of that template. */
+.layout-type-grid { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -6px 1rem; }
+.layout-type-option { width: 20%; min-width: 70px; padding: 0 6px; margin: 0 0 10px; text-align: center; cursor: pointer; box-sizing: border-box; }
+.layout-type-option input { position: absolute; opacity: 0; }
+.layout-type-thumb { display: block; border: 2px solid var(--a4-line, #cbd5e1); padding: 2px; margin: 0 auto 4px; background: var(--exled-canvas); max-width: 80px; }
+.layout-type-option input:checked + .layout-type-thumb { border-color: var(--exled-accent); }
+.layout-type-option input:focus-visible + .layout-type-thumb { outline: 2px solid var(--exled-accent); outline-offset: 2px; }
+.layout-type-thumb svg { display: block; margin: 0 auto; height: 50px; width: auto; }
+.layout-type-name { font-size: 11px; color: var(--exled-canvas-ink); }

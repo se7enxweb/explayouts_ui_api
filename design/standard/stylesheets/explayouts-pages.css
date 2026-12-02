@@ -1,0 +1,16 @@
+/* The stand-alone pages of the layout editor: the layout preview (explayouts_ui_api/app/preview/<id>), the mappings
+   and the rules lists (explayouts_ui_api/rules). They are pages of their own, without the administration's frame, so
+   every value is an admin4 token (--a4-*) with its Tailwind CSS 3.4 palette value as the fallback; the colours used to
+   be in a <style> block of each template. */
+body { background: var(--a4-soft, #f1f5f9); padding: 20px; }
+.ngl-admin, .ngl-preview { max-width: 1200px; margin: 0 auto; background: var(--a4-card, #ffffff); color: var(--a4-ink, #1e293b); padding: 20px; }
+.ngl-admin table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+.ngl-admin th, .ngl-admin td { text-align: left; padding: 10px; border-bottom: 1px solid var(--a4-line, #cbd5e1); }
+.ngl-admin th { background: var(--a4-head-bg, #334155); color: var(--a4-ink, #ffffff); }
+.ngl-admin .tag { display: inline-block; background: var(--a4-soft, #e2e8f0); padding: 2px 6px; margin: 2px; border-radius: var(--a4-radius-s, 3px); font-size: var(--a4-text-xs, 12px); }
+.ngl-preview-header { margin-bottom: 20px; }
+.ngl-preview .zone-preview { min-height: 80px; border: 1px dashed var(--a4-line, #cbd5e1); margin-bottom: 20px; padding: 10px; }
+.ngl-preview .block-preview { margin: 10px 0; }
+.ngl-preview .block-content { background: var(--a4-card, #ffffff); color: var(--a4-ink, #334155); padding: 8px; }
+.ngl-preview .block-items { margin: 0; padding-left: 1.2em; }
+.ngl-preview .block-items li { background: var(--a4-card, #ffffff); color: var(--a4-ink, #334155); padding: 2px 0; }

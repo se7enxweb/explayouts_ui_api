@@ -18,6 +18,7 @@ class EditorStylesPaletteTest extends TestCase
         'design/standard/stylesheets/explayouts-editor.css',
         'design/standard/stylesheets/explayouts-mobile.css',
         'design/standard/stylesheets/explayouts-tiptap.css',
+        'design/standard/stylesheets/explayouts-pages.css',
     );
 
     const TEMPLATE = 'design/standard/templates/explayouts_ui_api/app.tpl';

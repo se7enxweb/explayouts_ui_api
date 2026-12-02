@@ -23,15 +23,6 @@
                         {/foreach}
                     </div>
                 </div>
-                {literal}<style>
-                    .layout-type-grid { display: flex; flex-wrap: wrap; justify-content: center; margin: 0 -6px 1rem; }
-                    .layout-type-option { width: 20%; min-width: 70px; padding: 0 6px; margin: 0 0 10px; text-align: center; cursor: pointer; box-sizing: border-box; }
-                    .layout-type-option input { position: absolute; opacity: 0; }
-                    .layout-type-thumb { display: block; border: 2px solid #d3d3d3; padding: 2px; margin: 0 auto 4px; background: #fff; max-width: 80px; }
-                    .layout-type-option input:checked + .layout-type-thumb { border-color: #2970ef; }
-                    .layout-type-thumb svg { display: block; margin: 0 auto; height: 50px; width: auto; }
-                    .layout-type-name { font-size: 11px; color: #404040; }
-                </style>{/literal}
 
                 <div class="form-group">
                     <label for="name">{'Name'|i18n( 'design/standard/explayouts_ui_api/form_create' )}</label>
