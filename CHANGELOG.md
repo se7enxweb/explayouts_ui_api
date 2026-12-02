@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.3.43 (2026-12-02)
+
+- Updated: The editor, mobile and Tiptap stylesheets take their colours from the Tailwind CSS 3.4 palette through their
+  own tokens, with a dark value for each; `EditorStylesPaletteTest` checks it (pull request #26 by ekke).
+- Updated: The preview, mappings and rules pages and the new layout dialog carry no `<style>` block any more: the rules
+  are in the new `explayouts-pages.css` and in `explayouts-editor.css`, with tokens; the chosen layout type shows a
+  focus ring.
+
 ## 1.3.41 (2026-12-01)
 
 - Added: The layout group `mail` of explayouts (1.4.54 or later) in the editor: `group=mail` lists the mail layouts, mail
