@@ -1,13 +1,15 @@
 {
     "name": "se7enxweb/explayouts-ui-api",
     "description": "JSON HTTP API and SPA shell for the Exponential Layouts admin UI, served under /explayouts_ui_api/app.",
-    "type": "ezpublish-legacy-extension",
+    "type": "exponential-extension",
     "homepage": "https://se7enx.com",
     "license": "GPL-2.0-or-later",
     "require": {
-        "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4"
+        "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4",
+        "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
+        "exponential-extension-name": "explayouts_ui_api",
         "ezpublish-legacy-extension-name": "explayouts_ui_api"
     },
     "authors": [
