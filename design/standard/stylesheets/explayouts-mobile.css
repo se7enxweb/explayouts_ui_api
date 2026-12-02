@@ -123,7 +123,8 @@
     z-index: 60;
     transform: translateX(101%);
     transition: transform .22s ease;
-    box-shadow: -2px 0 14px rgba(0, 0, 0, .45);
+    box-shadow: -2px 0 14px var(--exled-chrome);
+    box-shadow: -2px 0 14px color-mix(in srgb, var(--exled-scrim) 45%, transparent);
     padding-top: 3rem;
 }
 .ngc.exp-mobile.exp-sidebar-open #sidebar { transform: none; }
@@ -135,7 +136,8 @@
 .ngc .exp-scrim {
     position: fixed;
     top: 0; right: 0; bottom: 0; left: 0;
-    background: rgba(0, 0, 0, .45);
+    background: var(--exled-chrome);
+    background: color-mix(in srgb, var(--exled-scrim) 45%, transparent);
     z-index: 55;
     display: none;
     border: 0;
@@ -162,8 +164,8 @@
     justify-content: center;
     border: 0;
     border-radius: 4px;
-    background: #4f4f4f;
-    color: #fff;
+    background: var(--exled-chrome-raised);
+    color: var(--exled-white);
     cursor: pointer;
 }
 .ngc.exp-mobile .exp-drawer-close { display: inline-flex; }
@@ -180,18 +182,18 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: #9c9c9c;
+    color: var(--exled-on-dark-faint);
     cursor: pointer;
     align-items: center;
     justify-content: center;
 }
 .ngc.exp-mobile .exp-rail-toggle { display: flex; }
-.ngc .exp-rail-toggle:hover { color: #fff; background: rgba(255, 255, 255, .06); }
+.ngc .exp-rail-toggle:hover { color: var(--exled-white); background: color-mix(in srgb, var(--exled-white) 6%, transparent); }
 /* Open: reads as the pressed tool it is. */
-.ngc.exp-sidebar-open .exp-rail-toggle { color: #fff; background: #4f4f4f; }
+.ngc.exp-sidebar-open .exp-rail-toggle { color: var(--exled-white); background: var(--exled-chrome-raised); }
 /* Something is selected and waiting in there. */
-.ngc .exp-rail-toggle.has-selection { color: #4a90e2; }
-.ngc.exp-sidebar-open .exp-rail-toggle.has-selection { color: #fff; }
+.ngc .exp-rail-toggle.has-selection { color: var(--exled-select); }
+.ngc.exp-sidebar-open .exp-rail-toggle.has-selection { color: var(--exled-white); }
 .ngc .exp-rail-toggle .material-icons { font-size: 24px; }
 
 /* ── Touch targets ────────────────────────────────────────────────────────
