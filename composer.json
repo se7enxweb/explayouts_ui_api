@@ -9,6 +9,7 @@
         "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
     "extra": {
+        "exponential": { "status": "supported" },
         "exponential-extension-name": "explayouts_ui_api",
         "ezpublish-legacy-extension-name": "explayouts_ui_api"
     },

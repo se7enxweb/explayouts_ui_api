@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <extension xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" requires="ezpublish 6.0">
+  <metadata>
   <name>Exponential Layouts UI API</name>
   <summary>JSON HTTP API and SPA shell for the Exponential Layouts admin UI, served under /explayouts_ui_api/app.</summary>
-  <version>1.3.43</version>
+  <version>1.3.44</version>
+  <status>supported</status>
   <copyright>Copyright (C) 1998 - 2026 Exponential Foundation and 7x; All rights reserved.</copyright>
   <license>GNU General Public License v2.0 (or any later version)</license>
   <info_url>https://github.com/se7enxweb/explayouts_ui_api</info_url>
   <author>7x</author>
+  </metadata>
 </extension>
