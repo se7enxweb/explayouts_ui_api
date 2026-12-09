@@ -79,5 +79,9 @@ class EditorAddOnsTest extends TestCase
         $this->assertGreaterThan( strpos( $app, "'stylesheets/explayouts-editor.css'|ezdesign('no')" ), strpos( $app, '$addon_stylesheet|ezdesign' ) );
         $view = file_get_contents( dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/app.php' );
         $this->assertStringContainsString( "expLayoutsUIEditorAddOns::collect( \$ini->hasVariable( 'App', 'AddOns' )", $view );
+        // 1.3.46: a process whose class map predates the class (a Velocity worker) loads its file, or goes without add-ons
+        $this->assertStringContainsString( "if ( !class_exists( 'expLayoutsUIEditorAddOns' ) && is_file( dirname( __DIR__, 3 ) . '/explayoutsuieditoraddons.php' ) )", $view );
+        $this->assertFileExists( dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/' . '../../../explayoutsuieditoraddons.php' );
+        $this->assertStringContainsString( "if ( class_exists( 'expLayoutsUIEditorAddOns', false ) )", $view );
     }
 }

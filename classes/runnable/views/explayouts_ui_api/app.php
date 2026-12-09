@@ -378,7 +378,13 @@ class App extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'custom_javascripts', is_array( $customJavascripts ) ? $customJavascripts : array() );
         // the add-ons of other extensions ([App] AddOns[], expLayoutsUIEditorAddOns): asked on the server, so an add-on
         // that is off or not allowed for this user puts nothing on the page
-        $addOns = \expLayoutsUIEditorAddOns::collect( $ini->hasVariable( 'App', 'AddOns' ) ? (array)$ini->variable( 'App', 'AddOns' ) : array() );
+        // A process whose class map predates the class (a Velocity worker warmed up before the upgrade) loads it from
+        // its file; without it the page has no add-ons and still loads.
+        if ( !class_exists( 'expLayoutsUIEditorAddOns' ) && is_file( dirname( __DIR__, 3 ) . '/explayoutsuieditoraddons.php' ) )
+            require_once dirname( __DIR__, 3 ) . '/explayoutsuieditoraddons.php';
+        $addOns = array( 'stylesheets' => array(), 'javascripts' => array(), 'data' => array(), 'names' => array() );
+        if ( class_exists( 'expLayoutsUIEditorAddOns', false ) )
+            $addOns = \expLayoutsUIEditorAddOns::collect( $ini->hasVariable( 'App', 'AddOns' ) ? (array)$ini->variable( 'App', 'AddOns' ) : array() );
         $tpl->setVariable( 'addon_stylesheets', $addOns['stylesheets'] );
         $tpl->setVariable( 'addon_javascripts', $addOns['javascripts'] );
         $tpl->setVariable( 'addon_data', $addOns['data'] );
