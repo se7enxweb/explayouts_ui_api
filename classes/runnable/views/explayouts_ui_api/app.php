@@ -376,6 +376,12 @@ class App extends \Exponential\Runnable\ModuleView
         $tpl->setVariable( 'cb_base_path', $expLayoutsUrl( '/explayouts_content_browser_ui' ) );
         $tpl->setVariable( 'custom_stylesheets', is_array( $customStylesheets ) ? $customStylesheets : array() );
         $tpl->setVariable( 'custom_javascripts', is_array( $customJavascripts ) ? $customJavascripts : array() );
+        // the add-ons of other extensions ([App] AddOns[], expLayoutsUIEditorAddOns): asked on the server, so an add-on
+        // that is off or not allowed for this user puts nothing on the page
+        $addOns = \expLayoutsUIEditorAddOns::collect( $ini->hasVariable( 'App', 'AddOns' ) ? (array)$ini->variable( 'App', 'AddOns' ) : array() );
+        $tpl->setVariable( 'addon_stylesheets', $addOns['stylesheets'] );
+        $tpl->setVariable( 'addon_javascripts', $addOns['javascripts'] );
+        $tpl->setVariable( 'addon_data', $addOns['data'] );
         // a path of this site only: the editor returns there, also by location.replace() as it loads
         $returnTo = \expLayoutsUIApplicationApi::safeReturnTo( isset( $_GET['return_to'] ) ? $_GET['return_to'] : '' );
 
