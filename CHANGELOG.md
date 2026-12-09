@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.46 (2026-12-09)
+
+- Updated: The editor page loads the class of its add-ons from its file when the process's class map predates it (a
+  Velocity worker warmed up before the upgrade to 1.3.45), and goes without add-ons when the file is missing. With
+  1.3.45 such a worker answered the editor page with an error 500 ("Class expLayoutsUIEditorAddOns not found") until
+  Velocity was restarted.
+
 ## 1.3.45 (2026-12-09)
 
 - Added: Add-ons of the editor page: classes named in `explayouts_ui_api.ini [App] AddOns[]` decide on the server,

@@ -42,7 +42,7 @@ The following features are provided by the Exponential Layouts UI API extension:
 Version
 -------
 
-- The current version of Exponential Layouts UI API is 1.0.0
+- The current version of Exponential Layouts UI API is 1.3.46
 - Last Major update: July 30, 2026
 
 Copyright
