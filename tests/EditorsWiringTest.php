@@ -45,11 +45,13 @@ class EditorsWiringTest extends TestCase
         $this->assertStringNotContainsString( 'ezscript(', $tpl );
         $this->assertStringNotContainsString( 'ezjsc::', $tpl );
         $this->assertDoesNotMatchRegularExpression( '~<script[^>]+jquery~i', $tpl );
-        // every script of the page is one of the editor's own (or one configured in [App] Javascripts)
+        // every script of the page is one of the editor's own (or one configured in [App] Javascripts, or a design file of
+        // an add-on of [App] AddOns)
         preg_match_all( '~<script[^>]*\ssrc="([^"]+)"~', $tpl, $m );
         $this->assertSame( array( "{'javascript/explayouts-app-head.js'|ezdesign('no')}", 'https://maps.googleapis.com/maps/api/js?key={$google_maps_api_key|urlencode()}&loading=async&callback=initMap',
                                   '{$javascript|wash()}', "{'javascript/explayouts-tiptap.js'|ezdesign('no')}", "{'javascript/netgen-layouts.js'|ezdesign('no')}",
-                                  "{'javascript/explayouts-mobile.js'|ezdesign('no')}", "{'javascript/explayouts-app.js'|ezdesign('no')}" ), $m[1] );
+                                  "{'javascript/explayouts-mobile.js'|ezdesign('no')}", '{$addon_javascript|ezdesign(\'no\')}',
+                                  "{'javascript/explayouts-app.js'|ezdesign('no')}" ), $m[1] );
         $bundle = self::read( 'design/standard/javascript/netgen-layouts.js' );
         $this->assertStringNotContainsString( 't.exports=window.jQuery', $bundle, 'module jquery is the DOM layer' );
     }

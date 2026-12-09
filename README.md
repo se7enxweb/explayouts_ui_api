@@ -195,6 +195,26 @@ An extension that opens the editor for a mail layout links to
 prefix is kept). With an explayouts that knows no mail group, nothing is offered for mail and the site lists are as
 before; an extension checks `defined( 'expLayoutsLayoutType::GROUP_MAIL' )` before it creates a mail layout.
 
+Add-ons of the editor
+---------------------
+
+Other extensions add a panel, a button or a tool to the editor page without changing it: a class named in
+`explayouts_ui_api.ini [App] AddOns[]` (in the extension's own `settings/explayouts_ui_api.ini.append.php`) with a
+public static method `editorAddOn()`. The page asks it once per view, for the signed-in user, and the add-on answers
+`null` (nothing of it reaches the page: no file, no request) or
+
+```php
+array( 'name' => 'myext',                                       // 1-40 of a-z 0-9 _ -
+       'stylesheets' => array( 'stylesheets/myext-editor.css' ), // design files, after the editor's stylesheets
+       'javascripts' => array( 'javascript/myext-editor.js' ),   // design files, deferred, after the app bundle
+       'data' => array( ... ) )                                  // <script type="application/json" id="explayouts-addon-myext">
+```
+
+Files are design paths only (no URL, no `..`). An add-on that throws, is missing or answers something else is left
+out and written to the debug log; the editor always loads. Add-on scripts follow the page's rules: no jQuery, no
+inline code, and the editor's tokens (`--exled-*`) for colours. `expLayoutsUIEditorAddOns` (classes/), tested by
+`tests/EditorAddOnsTest.php`. The editor's AI prompt panel of expai is such an add-on; the editor needs no AI.
+
 The app bundle and its patches
 ------------------------------
 

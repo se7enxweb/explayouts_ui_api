@@ -163,4 +163,5 @@ if ( !class_exists( 'Exponential\\Runnable\\ModuleView', false ) )
     eval( 'namespace Exponential\\Runnable; abstract class ModuleView { abstract public function run( array $scope ); protected function viewResult( $result, $returned ) { return empty( $result ) ? $returned : $result; } }' );
 }
 require_once dirname( __DIR__ ) . '/classes/explayoutsuiapplicationapi.php';
+require_once dirname( __DIR__ ) . '/classes/explayoutsuieditoraddons.php';
 require_once dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/app.php';

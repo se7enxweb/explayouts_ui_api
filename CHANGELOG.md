@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.3.45 (2026-12-09)
+
+- Added: Add-ons of the editor page: classes named in `explayouts_ui_api.ini [App] AddOns[]` decide on the server,
+  per page view and user, whether they add stylesheets, deferred scripts (design files only) and a JSON data block
+  (`explayouts-addon-<name>`) to the page (`expLayoutsUIEditorAddOns`, README "Add-ons of the editor"). An add-on
+  that is off loads nothing; one that fails is left out and the editor still loads. `tests/EditorAddOnsTest.php`.
+
 ## 1.3.43 (2026-12-02)
 
 - Updated: The editor, mobile and Tiptap stylesheets take their colours from the Tailwind CSS 3.4 palette through their

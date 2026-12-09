@@ -35,6 +35,10 @@
     <link rel="stylesheet" href="{'stylesheets/explayouts-tiptap.css'|ezdesign('no')}">
     {* The editor's own rules, last so they win (until 1.3.21 an inline style block here). *}
     <link rel="stylesheet" href="{'stylesheets/explayouts-editor.css'|ezdesign('no')}">
+    {* The stylesheets of the editor's add-ons ([App] AddOns[], expLayoutsUIEditorAddOns), after the editor's own. *}
+    {foreach $addon_stylesheets as $addon_stylesheet}
+    <link rel="stylesheet" href="{$addon_stylesheet|ezdesign('no')}">
+    {/foreach}
 </head>
 <body>
     {* The page's values and texts, as JSON data (no inline code; until 1.3.22 inline scripts): read by
@@ -63,6 +67,10 @@
     <script type="application/json" id="explayouts-app-data">{json_encode( $explayouts_app_data )|explode( '<' )|implode( '\u003c' )|explode( '>' )|implode( '\u003e' )}</script>
     {undef $explayouts_app_data}
     {include uri='design:explayouts_ui_api/spa_strings.tpl'}
+    {* The values of the editor's add-ons, one JSON data block each (id explayouts-addon-<name>). *}
+    {foreach $addon_data as $addon_name => $addon_values}
+    <script type="application/json" id="explayouts-addon-{$addon_name|wash()}">{json_encode( $addon_values )|explode( '<' )|implode( '\u003c' )|explode( '>' )|implode( '\u003e' )}</script>
+    {/foreach}
     {* Blocking, here at the start of the body: the return target and the redirect of an empty hash come first. *}
     <script src="{'javascript/explayouts-app-head.js'|ezdesign('no')}"></script>
     {* Joined into the app-logo tooltip by the SPA. Skip the separator when
@@ -86,6 +94,10 @@
     {* After the app bundle: it waits for the app to draw itself before it
        touches anything. *}
     <script src="{'javascript/explayouts-mobile.js'|ezdesign('no')}" defer></script>
+    {* The scripts of the editor's add-ons, deferred and after the app bundle. *}
+    {foreach $addon_javascripts as $addon_javascript}
+    <script src="{$addon_javascript|ezdesign('no')}" defer></script>
+    {/foreach}
     {* Blocking, after the tags of the deferred bundles, so it runs before them: the Cancel link, the form token on
        writes and the content browser dialog. *}
     <script src="{'javascript/explayouts-app.js'|ezdesign('no')}"></script>
