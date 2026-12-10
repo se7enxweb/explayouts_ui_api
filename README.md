@@ -152,6 +152,7 @@ Endpoint overview (all under `/explayouts_ui_api`, responses are `application/js
 | `/app/api/collections/...` | Collection and collection item management |
 | `/app/api/transfer/...`, `/app/api/forms/...`, `/app/api/parameters/...` | Import/export and block edit form metadata |
 | `GET /app/api/versions/<layout_id>`, `GET|POST /app/api/share/<layout_id>` | Layout versions and share tokens (share tokens need `edit`) |
+| `GET\|PUT /app/api/blocks/<id>/translations/<language>`, `POST /app/api/blocks/<id>/translations/<language>/confirm`, `GET /app/api/layouts/<id>/translation-status` | Translations of a block's translatable parameters, confirming outdated ones, and the status of a layout per language |
 | `GET /app/<locale>/blocks/<id>/edit`, `GET /app/<locale>/blocks/<id>/form` | HTML block-edit form fragments |
 | `GET /app/preview/<layout_id>` | Layout preview |
 
@@ -163,6 +164,17 @@ POST /explayouts_ui_api/app/api/layouts
 ```
 
 Modifying requests must carry the eZ form token, either as an `X-CSRF-Token` HTTP header or an `ezxform_token` form field; fetch the current token from `GET /app/api/config`. Use placeholder credentials in examples — never commit real credentials.
+
+Translations
+------------
+
+- Translatable parameters - A block definition lists its translatable text parameters in `TranslatableParameters[]` of `explayouts.ini` (a text field of a list parameter as `items.title`); a definition without the list stays single-language. The editor and the API accept translations for those parameters only.
+- Endpoints - `GET blocks/<id>/translations/<language>` returns every translatable parameter with its main-language text, the translation and its status (`complete`, `outdated`, `missing`). `PUT` on the same address stores `{"values": {...}}` (a list field takes a list of texts, one per item of the main list). `POST` (or `PUT`) `.../confirm` with `{"names": [...]}` keeps a translation as current after the main text changed. `GET layouts/<id>/translation-status` gives the status of the layout in every other content language. Writes need `explayouts_ui_api/edit` and the form token, and are for blocks of a draft only. A parameter that is not translatable, the layout's main language or a language the site does not have is refused and nothing is saved.
+- No structure in a translation - A change of blocks, zones, collections, rules or the layout that carries a `language` (query or body) other than the main language of the layout it addresses is refused with 409 (`structure_in_translation`) before anything is written. Requests without `language` are unchanged.
+- Language limitation - `explayouts_ui_api/edit` accepts the optional `Language` limitation. A translation in a language needs a policy that names it; structure changes are changes in the layout's main language; anything without a single language needs a policy without the limitation. Without the limitation every language is allowed.
+- Editor translation mode - A language switch in the editor header lists the other content languages of the site with a badge (translated, outdated, missing). Choosing one shows a panel of the blocks with translatable text: the main text read-only beside the editable translation (stacked on a phone), "Confirm" on an outdated field and "Confirm all outdated" per block, and "Save translation". The structure controls are hidden in this mode. The script is `design/standard/javascript/explayouts-translation.js`; its UI strings come from `spa_strings.tpl` and are translated in `translations/<locale>/translation.ts` under the context `design/standard/explayouts_ui_api/spa`.
+- Transfer - The editor's export carries `"version": 2` with `main_language` and block `translations`; imports of older exports are accepted. The import answer carries `import_report.unknown_languages` for languages the site has no content language for.
+- Upgrade - Run `php extension/explayouts/bin/php/upgrade.php -s <siteaccess>` once per database after updating (see the `explayouts` INSTALL.md); until then layouts are not shown.
 
 See [doc/USAGE.md](doc/USAGE.md) for exhaustive scenarios: every endpoint with request/response bodies, a complete curl session, the HTML form fragment flow, implementation notes, and the full customization guide covering the settings layer (INI cascade — everything the API exposes is defined in `explayouts.ini` and overridable without code changes; access control via module policies), the template layer (design override cascade for `app.tpl` and the form templates — the supported way to swap CSS/JS bundles) and the PHP layer (building against the JSON contract, adding block parameters via handlers, custom read-only JSON views).
 
