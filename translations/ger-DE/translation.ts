@@ -997,6 +997,98 @@
         <source>No zone accepts %name.</source>
         <translation>Keine Zone nimmt %name an.</translation>
     </message>
+    <message>
+        <source>Language</source>
+        <translation>Sprache</translation>
+    </message>
+    <message>
+        <source>Main language</source>
+        <translation>Hauptsprache</translation>
+    </message>
+    <message>
+        <source>Outdated</source>
+        <translation>Veraltet</translation>
+    </message>
+    <message>
+        <source>Missing</source>
+        <translation>Fehlt</translation>
+    </message>
+    <message>
+        <source>Translated</source>
+        <translation>Übersetzt</translation>
+    </message>
+    <message>
+        <source>You are not allowed to change this language.</source>
+        <translation>Sie dürfen diese Sprache nicht ändern.</translation>
+    </message>
+    <message>
+        <source>The request failed.</source>
+        <translation>Die Anfrage ist fehlgeschlagen.</translation>
+    </message>
+    <message>
+        <source>Translate into %language</source>
+        <translation>In %language übersetzen</translation>
+    </message>
+    <message>
+        <source>Back to the main language</source>
+        <translation>Zurück zur Hauptsprache</translation>
+    </message>
+    <message>
+        <source>This layout has no text to translate.</source>
+        <translation>Dieses Layout hat keinen Text zum Übersetzen.</translation>
+    </message>
+    <message>
+        <source>Save translation</source>
+        <translation>Übersetzung speichern</translation>
+    </message>
+    <message>
+        <source>Confirm all outdated</source>
+        <translation>Alle veralteten bestätigen</translation>
+    </message>
+    <message>
+        <source>Main text</source>
+        <translation>Haupttext</translation>
+    </message>
+    <message>
+        <source>Main text, line %n</source>
+        <translation>Haupttext, Zeile %n</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Übersetzung</translation>
+    </message>
+    <message>
+        <source>Translation, line %n</source>
+        <translation>Übersetzung, Zeile %n</translation>
+    </message>
+    <message>
+        <source>Confirm</source>
+        <translation>Bestätigen</translation>
+    </message>
+    <message>
+        <source>The main text changed; keep this translation as it is.</source>
+        <translation>Der Haupttext hat sich geändert; diese Übersetzung unverändert beibehalten.</translation>
+    </message>
+    <message>
+        <source>Nothing to save.</source>
+        <translation>Nichts zu speichern.</translation>
+    </message>
+    <message>
+        <source>Saving...</source>
+        <translation>Wird gespeichert ...</translation>
+    </message>
+    <message>
+        <source>Saved.</source>
+        <translation>Gespeichert.</translation>
+    </message>
+    <message>
+        <source>Save your changes before confirming.</source>
+        <translation>Speichern Sie Ihre Änderungen vor dem Bestätigen.</translation>
+    </message>
+    <message>
+        <source>Confirmed.</source>
+        <translation>Bestätigt.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/parameters</name>

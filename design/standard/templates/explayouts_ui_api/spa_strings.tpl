@@ -177,7 +177,31 @@
     "Dropped %name at position %position.", "Dropped %name at position %position."|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Move canceled.", "Move canceled."|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "This zone does not accept %name.", "This zone does not accept %name."|i18n( 'design/standard/explayouts_ui_api/spa' ),
-    "No zone accepts %name.", "No zone accepts %name."|i18n( 'design/standard/explayouts_ui_api/spa' )
+    "No zone accepts %name.", "No zone accepts %name."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Language", "Language"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Main language", "Main language"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Outdated", "Outdated"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Missing", "Missing"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Translated", "Translated"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "You are not allowed to change this language.", "You are not allowed to change this language."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "The request failed.", "The request failed."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Translate into %language", "Translate into %language"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Back to the main language", "Back to the main language"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Loading...", "Loading..."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "This layout has no text to translate.", "This layout has no text to translate."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Save translation", "Save translation"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Confirm all outdated", "Confirm all outdated"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Main text", "Main text"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Main text, line %n", "Main text, line %n"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Translation", "Translation"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Translation, line %n", "Translation, line %n"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Confirm", "Confirm"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "The main text changed; keep this translation as it is.", "The main text changed; keep this translation as it is."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Nothing to save.", "Nothing to save."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Saving...", "Saving..."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Saved.", "Saved."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Save your changes before confirming.", "Save your changes before confirming."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Confirmed.", "Confirmed."|i18n( 'design/standard/explayouts_ui_api/spa' )
 )}
 <script type="application/json" id="explayouts-spa-i18n">{json_encode( $explayouts_spa_i18n )|explode( '<' )|implode( '\u003c' )|explode( '>' )|implode( '\u003e' )}</script>
 {undef $explayouts_spa_i18n}

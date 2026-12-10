@@ -15,10 +15,32 @@ use PHPUnit\Framework\TestCase;
 if ( !class_exists( 'expLayoutsBlockHandlerFactory', false ) )
     eval( 'class expLayoutsBlockHandlerFactory { use expLayoutsTestStandIn; }' );
 
+// The translation transfer of explayouts as a recording stand-in: it keeps what it was given and names 'dut-NL' as a
+// language the site lacks.
+if ( !class_exists( 'expLayoutsTranslationTransfer', false ) )
+    eval( 'class expLayoutsTranslationTransfer
+    {
+        public static $mainLanguages = array();
+        public static $blocks = array();
+        public static function reset() { self::$mainLanguages = array(); self::$blocks = array(); }
+        public static function mainLanguageProblem( $data ) { return ""; }
+        public static function translationsProblem( $translations ) { return ""; }
+        public static function applyMainLanguage( $layout, $data, array &$unknown )
+        {
+            if ( isset( $data["main_language"] ) ) { self::$mainLanguages[] = $data["main_language"]; $layout->setAttribute( "main_language_code", $data["main_language"] ); }
+        }
+        public static function importBlock( $blockId, $translations, array &$unknown )
+        {
+            self::$blocks[$blockId] = $translations;
+            if ( isset( $translations["dut-NL"] ) ) $unknown[] = "dut-NL";
+            return 1;
+        }
+    }' );
+
 /** Opens the protected import to the test. */
 class expLayoutsUIApplicationApiImportProbe extends expLayoutsUIApplicationApi
 {
-    public static function import( $data, &$error = null ) { return self::importLayout( $data, $error ); }
+    public static function import( $data, &$error = null, &$report = null ) { return self::importLayout( $data, $error, $report ); }
     public static function targets( $data ) { return self::normalizeRuleTargets( $data ); }
     public static function conditions( $data ) { return self::normalizeRuleConditions( $data ); }
 }
@@ -41,6 +63,7 @@ class ImportLayoutTest extends TestCase
                          'expLayoutsRuleTarget', 'expLayoutsRuleCondition' ) as $standIn )
             $standIn::reset();
         eZDB::$statements = array();
+        expLayoutsTranslationTransfer::reset();
         self::$stored = array();
         self::$parameters = array();
 
@@ -124,7 +147,7 @@ class ImportLayoutTest extends TestCase
         foreach ( array(
             array( 'identifier' => 'x', 'name' => 'X', 'layout_type' => '../evil' ),
             array( 'identifier' => 'x', 'name' => 'X', 'layout_type' => 'layout_1', 'zones' => array( array( 'identifier' => 'main', 'blocks' => array( array( 'definition_identifier' => 'nope' ) ) ) ) ),
-            array( 'version' => 2, 'identifier' => 'x', 'name' => 'X', 'layout_type' => 'layout_1' ),
+            array( 'version' => 3, 'identifier' => 'x', 'name' => 'X', 'layout_type' => 'layout_1' ),
             array( 'identifier' => array( 'x' ), 'name' => 'X', 'layout_type' => 'layout_1' ),
         ) as $export )
         {
@@ -198,5 +221,42 @@ class ImportLayoutTest extends TestCase
                        'conditions' => array( array( 'condition_type' => 'time', 'condition_value' => '{}' ), array( 'type' => 'sitacess', 'value' => 'x' ) ) );
         $this->assertSame( array( array( 'type' => 'path', 'value' => 'news' ) ), expLayoutsUIApplicationApiImportProbe::targets( $data ) );
         $this->assertSame( array( array( 'type' => 'time', 'value' => '{}' ) ), expLayoutsUIApplicationApiImportProbe::conditions( $data ) );
+    }
+
+    public function testAnExportOfVersion2CarriesTheMainLanguageAndTheTranslations()
+    {
+        $error = '';
+        $report = null;
+        $layout = expLayoutsUIApplicationApiImportProbe::import( array(
+            'version' => 2, 'identifier' => 'home', 'name' => 'Home', 'layout_type' => 'layout_1', 'main_language' => 'ger-DE',
+            'zones' => array( array( 'identifier' => 'main', 'blocks' => array(
+                array( 'definition_identifier' => 'title', 'parameters' => array( 'title' => 'Hallo' ),
+                       'translations' => array( 'dut-NL' => array( 'title' => array( 'value' => 'Hallo NL', 'source_hash' => 'x', 'outdated' => false ) ) ) ),
+            ) ) ),
+        ), $error, $report );
+
+        $this->assertInstanceOf( expLayoutsLayout::class, $layout, $error );
+        $this->assertSame( array( 'ger-DE' ), expLayoutsTranslationTransfer::$mainLanguages );
+        $this->assertSame( 'ger-DE', $layout->attribute( 'main_language_code' ) );
+        $this->assertCount( 1, expLayoutsTranslationTransfer::$blocks );
+        $this->assertSame( array( 'dut-NL' ), $report['unknown_languages'], 'the report names the language the site lacks' );
+    }
+
+    public function testAnExportWithoutThemImportsWithNoTranslationsAndNothingToReport()
+    {
+        $report = null;
+        $layout = expLayoutsUIApplicationApiImportProbe::import( self::apiExport(), $error, $report );
+
+        $this->assertInstanceOf( expLayoutsLayout::class, $layout );
+        $this->assertSame( array(), expLayoutsTranslationTransfer::$mainLanguages );
+        $this->assertSame( array(), expLayoutsTranslationTransfer::$blocks );
+        $this->assertSame( array(), $report['unknown_languages'] );
+    }
+
+    public function testBothVersionsAreAccepted()
+    {
+        foreach ( array( 1, 2 ) as $version )
+            $this->assertSame( array(), expLayoutsUIApplicationApi::importProblems( array(
+                'version' => $version, 'identifier' => 'x', 'name' => 'X', 'layout_type' => 'layout_1' ) ), "version $version" );
     }
 }
