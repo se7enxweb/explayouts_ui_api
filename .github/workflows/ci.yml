@@ -67,5 +67,9 @@ jobs:
           php-version: ${{ matrix.php }}
           coverage: none
           tools: phpunit:12
+      # The language right of the edit policy is the real class of explayouts (tests/bootstrap.php loads it from
+      # ../explayouts), so its main branch is checked out next to this repository.
+      - name: explayouts next to this repository
+        run: git clone -q --depth 1 https://github.com/se7enxweb/explayouts ../explayouts
       - name: The tests that need no database (tests/bootstrap.php stands in for the kernel)
         run: phpunit --do-not-cache-result --bootstrap tests/bootstrap.php tests
