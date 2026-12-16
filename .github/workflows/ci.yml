@@ -68,8 +68,11 @@ jobs:
           coverage: none
           tools: phpunit:12
       # The language right of the edit policy is the real class of explayouts (tests/bootstrap.php loads it from
-      # ../explayouts), so its main branch is checked out next to this repository.
-      - name: explayouts next to this repository
-        run: git clone -q --depth 1 https://github.com/se7enxweb/explayouts ../explayouts
+      # ../explayouts), and LanguageLimitationDeclarationTest reads the module.php of explayouts and explayouts_ui, so
+      # their main branches are checked out next to this repository.
+      - name: explayouts and explayouts_ui next to this repository
+        run: |
+          git clone -q --depth 1 https://github.com/se7enxweb/explayouts ../explayouts
+          git clone -q --depth 1 https://github.com/se7enxweb/explayouts_ui ../explayouts_ui
       - name: The tests that need no database (tests/bootstrap.php stands in for the kernel)
         run: phpunit --do-not-cache-result --bootstrap tests/bootstrap.php tests
