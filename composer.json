@@ -8,6 +8,9 @@
         "php": "^8.0 || ^8.1 || ^8.2 || ^8.3 || ^8.4",
         "se7enxweb/exponential-legacy-installer": "^2.2.6"
     },
+    "conflict": {
+        "se7enxweb/explayouts": "<1.5.0"
+    },
     "extra": {
         "exponential": { "status": "supported" },
         "exponential-extension-name": "explayouts_ui_api",

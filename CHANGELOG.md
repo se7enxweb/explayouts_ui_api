@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.3.47 (2026-12-10)
+## 1.3.47 (2026-12-15)
 
 ### Added
 
@@ -23,6 +23,15 @@
 - **Language limitation on every route.** The `Language` limitation of the edit policy is checked on the layout a
   request addresses and on the target layout of move, copy and create. A list-valued `layout_id` or `parent_block_id`
   is refused with 400 before any check, and an item addressed through a collection must belong to it.
+
+### Updated
+
+- The Design tab keeps its fields for a view type that no checkbox parameter lists (the gallery block with the view
+  type carousel showed an empty tab): the wrapper of a checkbox parameter is a `row-input`, so the view-type switch
+  hides only that parameter (pull request #31 by vmeyke).
+- The grid preview of the editor shows the number of columns a block is set to, also in a narrow container column:
+  the thumbnail goes above the name, and neither holds an item wider than its share (pull request #32 by vmeyke).
+- Composer refuses this release next to an explayouts older than 1.5.0, whose translation classes it calls.
 
 ## 1.3.46 (2026-12-09)
 
