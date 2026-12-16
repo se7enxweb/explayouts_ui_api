@@ -1643,7 +1643,7 @@ class expLayoutsUIApplicationApi
             return '';
         if ( is_string( $value ) )
             $value = json_decode( $value, true );
-        if ( !is_array( $value ) || !array_is_list( $value ) )
+        if ( !is_array( $value ) || array_values( $value ) !== $value )
             return null;
         foreach ( $value as $index => $item )
         {
