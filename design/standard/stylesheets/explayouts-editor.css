@@ -261,6 +261,9 @@ html[data-a4-theme="dark"] {
 #aside-tabs .checkbox {
     margin-bottom: 16px;
 }
+#aside-tabs .row-input.row-input-group {
+    margin-bottom: 0;
+}
 #aside-tabs .row-input > label,
 #aside-tabs .xeditable .current > label {
     display: block;

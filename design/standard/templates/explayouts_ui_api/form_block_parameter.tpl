@@ -38,7 +38,9 @@
         <input type="number" id="{$input_id}" name="parameters[{$name}]" value="{if is_set( $value )}{$value|wash()}{/if}"{if is_set( $param.min )} min="{$param.min|wash()}"{/if}{if is_set( $param.max )} max="{$param.max|wash()}"{/if} />
     </div>
 {elseif $is_checkbox}
-    <div {if $view_type_attr}data-view-type="{$view_type_attr|wash()}"{/if}{if $is_compound} data-compound-checkbox="true"{if and( is_set( $param.reverse ), $param.reverse )} data-compound-reverse="true"{/if}{/if}>
+    {* row-input: the view-type switch of the editor hides .closest( '.row-input' ) of an element with data-view-type,
+       else its parent element - which is the whole form here; row-input-group keeps the spacing of the inner .checkbox *}
+    <div class="row-input row-input-group"{if $view_type_attr} data-view-type="{$view_type_attr|wash()}"{/if}{if $is_compound} data-compound-checkbox="true"{if and( is_set( $param.reverse ), $param.reverse )} data-compound-reverse="true"{/if}{/if}>
         <div class="checkbox row-input">
             {if $is_compound}
                 {if $use_self}
