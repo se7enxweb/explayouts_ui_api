@@ -7,6 +7,7 @@
  * fails like a lost database connection, for the error answer. The explayouts classes and eZDB are stand-ins that
  * record what is asked of them (see expLayoutsTestStandIn), so a test can tell whether a request got as far as the
  * layouts or wrote anything. Exponential\Runnable\ModuleView is a stand-in, so the view can be run as the module runs it.
+ * eZUser::$limited gives a policy function with limitations (accessWord 'limited'); expLayoutsLanguageAccess is the real one.
  *
  * Run with:
  *   vendor/bin/phpunit --bootstrap extension/explayouts_ui_api/tests/bootstrap.php extension/explayouts_ui_api/tests/
@@ -42,11 +43,15 @@ if ( !class_exists( 'eZUser', false ) )
     {
         /** policy functions the current user has, as 'module/function' */
         public static $functions = array();
+        /** policy functions the current user has with limitations: 'module/function' => list of policies (limitation => values) */
+        public static $limited = array();
         public static $asked = array();
         public static function currentUser() { return new self(); }
         public function hasAccessTo( $module, $function = false )
         {
             self::$asked[] = $module . '/' . $function;
+            if ( isset( self::$limited[$module . '/' . $function] ) )
+                return array( 'accessWord' => 'limited', 'policies' => self::$limited[$module . '/' . $function] );
             return array( 'accessWord' => in_array( $module . '/' . $function, self::$functions, true ) ? 'yes' : 'no' );
         }
     }
@@ -162,6 +167,9 @@ if ( !class_exists( 'Exponential\\Runnable\\ModuleView', false ) )
 {
     eval( 'namespace Exponential\\Runnable; abstract class ModuleView { abstract public function run( array $scope ); protected function viewResult( $result, $returned ) { return empty( $result ) ? $returned : $result; } }' );
 }
+// The language right of the edit policy is the real check of explayouts.
+if ( !class_exists( 'expLayoutsLanguageAccess', false ) )
+    require_once dirname( __DIR__, 2 ) . '/explayouts/classes/explayoutslanguageaccess.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuiapplicationapi.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuieditoraddons.php';
 require_once dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/app.php';

@@ -166,6 +166,19 @@ The block form's "Item view type" select offers every item view type for every v
 type" first; a stored item view type the list does not offer stays selected, so saving the block does not change it
 unasked.
 
+### Translations
+
+```
+GET  /app/api/blocks/<id>/translations/<language>
+PUT  /app/api/blocks/<id>/translations/<language>
+POST /app/api/blocks/<id>/translations/<language>/confirm
+GET  /app/api/layouts/<id>/translation-status
+```
+
+`GET` answers each translatable parameter of the block (`TranslatableParameters[]` of its definition) with `main` (the main-language text), `value` (the translation) and `status` (`complete`, `outdated`, `missing`). `PUT` takes `{"values": {"title": "Hallo", "items.title": ["Eins", "Zwei"]}}`; a list field takes one text per item of the main list. `confirm` takes `{"names": ["title"]}` and answers `confirmed` and `not_confirmed`. `translation-status` lists every content language of the site except the layout's main language with the worst status and the incomplete fields.
+
+Writes need `explayouts_ui_api/edit` (with the optional `Language` limitation: the policy must name the language) and the form token, and work on blocks of a draft only. A parameter that is not translatable, the layout's main language and an unknown language are refused. Requests that change structure (blocks, zones, collections, rules, the layout) and carry a `language` other than the layout's main language are refused with `409` and `reason` `structure_in_translation`.
+
 ### Rules and mappings
 
 ```

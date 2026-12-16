@@ -98,6 +98,8 @@
     {foreach $addon_javascripts as $addon_javascript}
     <script src="{$addon_javascript|ezdesign('no')}" defer></script>
     {/foreach}
+    {* Also after the app bundle: the language switch and translation mode of the editor. *}
+    <script src="{'javascript/explayouts-translation.js'|ezdesign('no')}" defer></script>
     {* Blocking, after the tags of the deferred bundles, so it runs before them: the Cancel link, the form token on
        writes and the content browser dialog. *}
     <script src="{'javascript/explayouts-app.js'|ezdesign('no')}"></script>

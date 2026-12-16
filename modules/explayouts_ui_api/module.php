@@ -36,4 +36,11 @@ $FunctionList = array();
 $FunctionList['read'] = array();
 // Every request that changes something (any method but GET, HEAD and OPTIONS)
 // also needs edit; expLayoutsUIApplicationApi::checkEditAccess() asks for it.
-$FunctionList['edit'] = array();
+// Optional: limits editing to the content languages named (see expLayoutsLanguageAccess in explayouts).
+$FunctionList['edit'] = array( 'Language' => array(
+    'name' => 'Language',
+    'values' => array(),
+    'class' => 'eZContentLanguage',
+    'function' => 'fetchLimitationList',
+    'parameter' => array( false )
+) );

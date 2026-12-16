@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.47 (2026-12-10)
+
+### Added
+
+- **Translations of a layout in the API.** `GET blocks/<id>/translations/<language>` answers every translatable
+  parameter of the block (`TranslatableParameters[]` of its definition, a list field as `items.title`) with its
+  main-language text, the translation and its status (`complete`, `outdated`, `missing`). `PUT` on the same address
+  stores translations (`{"values": {...}}`; a list field takes a list of texts, one per item of the main list) and
+  `POST blocks/<id>/translations/<language>/confirm` (`{"names": [...]}`) keeps a translation as current after the
+  main text changed. `GET layouts/<id>/translation-status` gives the status of the layout in every other content
+  language. Writes need `explayouts_ui_api/edit` and the form token and are for blocks of a draft only; a parameter
+  that is not translatable, the layout's main language or a language the site does not have is refused, and nothing
+  is saved.
+- **No structure in a translation.** A change of blocks, zones, collections, rules or the layout that carries a
+  `language` (query or body) other than the main language of the layout it addresses is refused with 409
+  (`structure_in_translation`) before anything is written. Requests without `language`, as the editor sends them
+  today, are unchanged.
+- **Translation mode in the editor.** A language switch with status badges, the main text beside each translated
+  field, confirm and confirm-all, and structure controls hidden while a translation is edited
+  (`explayouts-translation.js`). The editor's export and import are version 2.
+- **Language limitation on every route.** The `Language` limitation of the edit policy is checked on the layout a
+  request addresses and on the target layout of move, copy and create. A list-valued `layout_id` or `parent_block_id`
+  is refused with 400 before any check, and an item addressed through a collection must belong to it.
+
 ## 1.3.46 (2026-12-09)
 
 - Updated: The editor page loads the class of its add-ons from its file when the process's class map predates it (a

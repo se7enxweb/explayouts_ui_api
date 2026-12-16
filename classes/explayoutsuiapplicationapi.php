@@ -1,4 +1,23 @@
 <?php
+/**
+ * The JSON API of the layouts editor (app/api/...). Reading needs explayouts_ui_api/read, every change also
+ * explayouts_ui_api/edit and, with the form token switched on, the token.
+ *
+ * Translations of a layout into a language other than its main language:
+ *   GET      blocks/:id/translations/:language          translatable fields: main text, translation, status
+ *                                                       (complete, outdated, missing; null for an empty main text)
+ *   PUT      blocks/:id/translations/:language          {"values": {"title": "...", "items.title": ["...", ...]}}
+ *   POST|PUT blocks/:id/translations/:language/confirm  {"names": ["title", ...]}
+ *   GET      layouts/:id/translation-status             status of every other content language of the site
+ * Any other change that carries a `language` (query or body) other than the main language of the layout it
+ * addresses is refused with 409 (structure_in_translation): structure is changed in the main language only.
+ * The edit policy may be limited by Language (expLayoutsLanguageAccess): a translation needs the right to its
+ * language, a change of structure the right to the main language of the edited layout (its draft's) and of every
+ * layout the body places a block in (layout_id of a move, the layout of a parent_block_id), and a change
+ * that addresses no layout a policy without the limitation; refused with 403 (language_access_denied). A query and a
+ * body naming different languages are refused with 400 (language_conflict), a layout_id or parent_block_id that is
+ * not a single value with 400 (invalid_parameter).
+ */
 class expLayoutsUIApplicationApi
 {
     /**
@@ -90,6 +109,16 @@ class expLayoutsUIApplicationApi
 
         try
         {
+            $refusal = self::refuseTargetThatIsNoSingleValue();
+            if ( $refusal !== null )
+                return $refusal;
+            $refusal = self::refuseStructureInTranslation( $parts );
+            if ( $refusal !== null )
+                return $refusal;
+            $refusal = self::refuseStructureWithoutLanguageRight( $parts );
+            if ( $refusal !== null )
+                return $refusal;
+
             $resource = isset( $parts[0] ) ? $parts[0] : '';
 
             if ( $resource === 'config' )
@@ -578,6 +607,9 @@ class expLayoutsUIApplicationApi
         $id = isset( $parts[$layoutsIndex + 1] ) ? (int)$parts[$layoutsIndex + 1] : 0;
         $sub = isset( $parts[$layoutsIndex + 2] ) ? $parts[$layoutsIndex + 2] : '';
         $method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( $_SERVER['REQUEST_METHOD'] ) : 'GET';
+        if ( $id > 0 && $sub === 'translation-status' )
+            return self::handleTranslationStatus( $id );
+
         $service = new expLayoutsCoreLayoutService();
 
         if ( $method === 'POST' && $id === 0 )
@@ -951,6 +983,9 @@ class expLayoutsUIApplicationApi
                 return $refusal;
         }
 
+        if ( $id > 0 && $sub === 'translations' )
+            return self::handleBlockTranslations( $id, $parts, $blocksIndex );
+
         if ( $id > 0 && $sub === 'collections' )
         {
             return self::handleBlockCollections( $parts, $blocksIndex );
@@ -1154,6 +1189,507 @@ class expLayoutsUIApplicationApi
         }
 
         return self::response( array( 'error' => 'Unknown block request.' ), 404 );
+    }
+
+    /**
+     * The translations of one block into one language that is not the layout's main language:
+     *   GET  blocks/:id/translations/:language          every translatable parameter of the block's definition with
+     *                                                   its main-language text, the translation and its status
+     *   PUT  blocks/:id/translations/:language          {"values": {"<name>": "<text>", "<list>.<field>": ["...", ...]}}
+     *   POST blocks/:id/translations/:language/confirm  {"names": ["<name>", ...]} (PUT as well): the translations stay
+     *                                                   as they are and count as current for today's main text
+     * Writes need explayouts_ui_api/edit (and the form token, checked in handle()), are for blocks of a draft only,
+     * and write nothing unless every name is a translatable parameter and every value has the right shape.
+     */
+    protected static function handleBlockTranslations( $blockId, array $parts, $blocksIndex )
+    {
+        $language = isset( $parts[$blocksIndex + 3] ) ? (string)$parts[$blocksIndex + 3] : '';
+        $action = isset( $parts[$blocksIndex + 4] ) ? (string)$parts[$blocksIndex + 4] : '';
+        $method = self::requestMethod();
+
+        if ( $action !== '' && $action !== 'confirm' )
+            return self::response( array( 'error' => 'Unknown translation request.' ), 404 );
+
+        $allowed = $action === 'confirm' ? array( 'POST', 'PUT' ) : array( 'GET', 'HEAD', 'PUT' );
+        if ( !in_array( $method, $allowed, true ) )
+        {
+            header( 'Allow: ' . implode( ', ', $allowed ) );
+            return self::refusal( 405, 'method_not_allowed', 'This action needs ' . implode( ' or ', $allowed ) . '.', $method );
+        }
+        $isWrite = $method === 'POST' || $method === 'PUT';
+        if ( $isWrite )
+        {
+            $refusal = self::checkChangeRequest( $action === 'confirm' ? array( 'POST', 'PUT' ) : array( 'PUT' ) );
+            if ( $refusal !== null )
+                return $refusal;
+        }
+
+        $block = expLayoutsBlock::fetch( (int)$blockId );
+        if ( !$block instanceof expLayoutsBlock )
+            return self::response( array( 'error' => 'Block not found.' ), 404 );
+        $layout = expLayoutsLayout::fetch( (int)$block->attribute( 'layout_id' ) );
+        if ( !$layout instanceof expLayoutsLayout )
+            return self::response( array( 'error' => 'Layout not found.' ), 404 );
+
+        $refusal = self::translationLanguageRefusal( $language, self::mainLanguageOf( $layout ), $method );
+        if ( $refusal !== null )
+            return $refusal;
+        if ( $isWrite )
+        {
+            $requested = self::requestedLanguage();
+            if ( !is_string( $requested ) || ( $requested !== '' && $requested !== $language ) )
+                return self::refusal( 400, 'language_conflict', 'The request names another language than the translation it changes.', $method );
+            if ( !expLayoutsLanguageAccess::canEdit( 'explayouts_ui_api', $language ) )
+                return self::languageRefusal( $language, $method );
+        }
+
+        $paths = self::translatablePaths( $block );
+        $blockId = (int)$block->attribute( 'id' );
+
+        if ( $action === 'confirm' )
+        {
+            $data = self::requestData();
+            $names = isset( $data['names'] ) ? $data['names'] : ( isset( $data['name'] ) ? array( $data['name'] ) : array() );
+            if ( !is_array( $names ) || !$names )
+                return self::refusal( 422, 'invalid_value', 'Name the translated parameters to confirm in "names".', $method );
+            $refusal = self::untranslatableRefusal( $names, $paths, $method );
+            if ( $refusal !== null )
+                return $refusal;
+
+            $confirmed = array();
+            $notConfirmed = array();
+            foreach ( array_values( array_unique( $names ) ) as $name )
+            {
+                if ( expLayoutsTranslationStatus::confirm( $blockId, $name, $language ) )
+                    $confirmed[] = $name;
+                else
+                    $notConfirmed[] = $name;
+            }
+            $answer = self::blockTranslationToArray( $block, $layout, $language, $paths );
+            $answer['confirmed'] = $confirmed;
+            $answer['not_confirmed'] = $notConfirmed;
+            return self::response( $answer );
+        }
+
+        if ( $method === 'PUT' )
+        {
+            $data = self::requestData();
+            $values = isset( $data['values'] ) ? $data['values'] : null;
+            if ( !is_array( $values ) || !$values )
+                return self::refusal( 422, 'invalid_value', 'Send the translated texts in "values", by parameter name.', $method );
+            $refusal = self::untranslatableRefusal( array_map( 'strval', array_keys( $values ) ), $paths, $method );
+            if ( $refusal !== null )
+                return $refusal;
+
+            $prepared = array();
+            foreach ( $values as $name => $value )
+            {
+                $stored = self::translationValue( (string)$name, $value, $blockId );
+                if ( $stored === null )
+                {
+                    $shape = strpos( (string)$name, '.' ) === false ? 'a text' : 'a list of texts';
+                    return self::refusal( 422, 'invalid_value', 'The translation of "' . $name . '" must be ' . $shape . '.', $method );
+                }
+                $prepared[(string)$name] = $stored;
+            }
+
+            $db = eZDB::instance();
+            $db->begin();
+            try
+            {
+                foreach ( $prepared as $name => $value )
+                {
+                    $hash = expLayoutsTranslationStatus::hashOf( expLayoutsTranslationStatus::mainValue( $blockId, $name ) );
+                    expLayoutsBlockParameterTranslation::set( $blockId, $name, $language, $value, $hash );
+                }
+                $db->commit();
+            }
+            catch ( Throwable $e )
+            {
+                $db->rollback();
+                throw $e;
+            }
+        }
+
+        return self::response( self::blockTranslationToArray( $block, $layout, $language, $paths ) );
+    }
+
+    /**
+     * GET layouts/:id/translation-status - for each content language of the site but the layout's main language, the
+     * worst status of the layout's translatable fields and the fields that are not complete.
+     */
+    protected static function handleTranslationStatus( $layoutId )
+    {
+        $method = self::requestMethod();
+        if ( $method !== 'GET' && $method !== 'HEAD' )
+        {
+            header( 'Allow: GET, HEAD' );
+            return self::refusal( 405, 'method_not_allowed', 'This action needs GET.', $method );
+        }
+
+        $layout = expLayoutsLayout::fetch( (int)$layoutId );
+        if ( !$layout instanceof expLayoutsLayout )
+            return self::response( array( 'error' => 'Layout not found.' ), 404 );
+
+        $main = self::mainLanguageOf( $layout );
+        $languages = array();
+        foreach ( eZContentLanguage::fetchList() as $contentLanguage )
+        {
+            $locale = (string)$contentLanguage->attribute( 'locale' );
+            if ( $locale === '' || $locale === $main )
+                continue;
+            $status = expLayoutsTranslationStatus::layoutStatus( $layout, (int)$layout->attribute( 'status' ), $locale );
+            $languages[] = array( 'language' => $locale, 'status' => $status['status'], 'fields' => $status['fields'],
+                                  'editable' => expLayoutsLanguageAccess::canEdit( 'explayouts_ui_api', $locale ) );
+        }
+
+        return self::response( array(
+            'layout_id' => (int)$layout->attribute( 'id' ),
+            'main_language' => $main,
+            'languages' => $languages,
+            // what the current user may change: structure (the main language of the edited layout) and which
+            // languages, null for every language
+            'structure_editable' => expLayoutsLanguageAccess::canEditLayout( 'explayouts_ui_api', $layout ),
+            'editable_languages' => expLayoutsLanguageAccess::editableLanguages( 'explayouts_ui_api' ),
+        ) );
+    }
+
+    /**
+     * Refuses a change of structure that names a language other than the layout's main language, before anything is
+     * read for the change or written. Blocks, zones, collections, rules and the layout itself are changed in the main
+     * language only; a translation changes translatable texts, through blocks/:id/translations. Every change but those
+     * passes here: a request without a language, or with the main language of the layout it addresses, goes on. When
+     * the request names a language but addresses no layout (rules, collections, imports), it is refused as well.
+     *
+     * @return array|null null when the request may go on, else the refusal
+     */
+    protected static function refuseStructureInTranslation( array $parts )
+    {
+        $method = self::requestMethod();
+        if ( $method === 'GET' || $method === 'HEAD' || $method === 'OPTIONS' || self::isTranslationRoute( $parts ) )
+            return null;
+
+        $language = self::requestedLanguage();
+        if ( $language === null )
+            return self::refusal( 400, 'language_conflict', 'The address and the body of the request name different languages.', $method );
+        if ( $language === '' )
+            return null;
+
+        if ( $language !== false )
+        {
+            // every layout the change reaches must have the named language as its main language
+            $layouts = self::layoutsReachedBy( $parts );
+            $inMainLanguage = $layouts !== array();
+            foreach ( $layouts as $layout )
+            {
+                if ( $language !== expLayoutsLanguageAccess::structureLanguageOf( $layout ) )
+                    $inMainLanguage = false;
+            }
+            if ( $inMainLanguage )
+                return null;
+        }
+
+        return self::refusal( 409, 'structure_in_translation',
+            'Blocks, zones, collections and rules are changed in the main language of the layout. Switch to the main language, or change only the translated texts.',
+            $method );
+    }
+
+    /**
+     * Refuses a change the user's edit policy does not allow in its language (expLayoutsLanguageAccess): a change of
+     * a layout is a change in the main language of what is edited, a change that addresses no layout belongs to no
+     * single language. Translation routes check their own language. Users whose policy has no Language limitation
+     * pass without a lookup.
+     *
+     * @return array|null null when the request may go on, else the refusal
+     */
+    protected static function refuseStructureWithoutLanguageRight( array $parts )
+    {
+        $method = self::requestMethod();
+        if ( $method === 'GET' || $method === 'HEAD' || $method === 'OPTIONS' || self::isTranslationRoute( $parts ) )
+            return null;
+        if ( expLayoutsLanguageAccess::editableLanguages( 'explayouts_ui_api' ) === null )
+            return null;
+
+        $layouts = self::layoutsReachedBy( $parts );
+        if ( $layouts !== array() )
+        {
+            // a change that places a block in a second layout changes the structure of both
+            foreach ( $layouts as $layout )
+            {
+                if ( !expLayoutsLanguageAccess::canEditLayout( 'explayouts_ui_api', $layout ) )
+                    return self::languageRefusal( expLayoutsLanguageAccess::structureLanguageOf( $layout ), $method );
+            }
+            return null;
+        }
+        if ( expLayoutsLanguageAccess::canEdit( 'explayouts_ui_api', null ) )
+            return null;
+        return self::refusal( 403, 'language_access_denied',
+            'Your right to change layouts is limited to some languages; this change belongs to no single layout language.', $method );
+    }
+
+    /**
+     * Refuses a change whose body gives layout_id or parent_block_id as anything but a single value (a list, an
+     * object). The handlers read both as integers, and a list reads as 1: the language checks would look at one layout
+     * while the handler writes to another. Refused with 400 (invalid_parameter) before any other check.
+     *
+     * @return array|null null when the request may go on, else the refusal
+     */
+    protected static function refuseTargetThatIsNoSingleValue()
+    {
+        $method = self::requestMethod();
+        if ( $method === 'GET' || $method === 'HEAD' || $method === 'OPTIONS' )
+            return null;
+        $data = self::requestData();
+        foreach ( array( 'layout_id', 'parent_block_id', 'linked_layout_id', 'linked_zone_identifier', 'zone_identifier', 'definition_identifier', 'name' ) as $name )
+        {
+            if ( isset( $data[$name] ) && !is_scalar( $data[$name] ) )
+                return self::refusal( 400, 'invalid_parameter', $name . ' must be a single number.', $method );
+        }
+        return null;
+    }
+
+    /** The refusal of a change in a language the user's edit policy does not name. */
+    protected static function languageRefusal( $language, $method )
+    {
+        return self::refusal( 403, 'language_access_denied',
+            'You are not allowed to change layouts in ' . $language . '. Blocks, zones and settings are changed in the main language of the layout.', $method );
+    }
+
+    /**
+     * The language a change names in the query or the body: '' when neither names one, the language when one names it
+     * or both name the same, null when they name different ones, false when one is not a text.
+     *
+     * @return string|null|false
+     */
+    protected static function requestedLanguage()
+    {
+        $named = array();
+        if ( isset( $_GET['language'] ) )
+            $named[] = $_GET['language'];
+        $data = self::requestData();
+        if ( isset( $data['language'] ) )
+            $named[] = $data['language'];
+
+        $language = '';
+        foreach ( $named as $value )
+        {
+            if ( !is_string( $value ) )
+                return false;
+            if ( trim( $value ) === '' )
+                continue;
+            if ( $language !== '' && $language !== $value )
+                return null;
+            $language = $value;
+        }
+        return $language;
+    }
+
+    /** Whether the request goes to blocks/:id/translations, as handle() dispatches it. */
+    protected static function isTranslationRoute( array $parts )
+    {
+        if ( array_search( 'layouts', $parts ) !== false )
+            return false;
+        $blocksIndex = array_search( 'blocks', $parts );
+        return $blocksIndex !== false
+            && isset( $parts[$blocksIndex + 2] ) && $parts[$blocksIndex + 2] === 'translations'
+            && (int)( isset( $parts[$blocksIndex + 1] ) ? $parts[$blocksIndex + 1] : 0 ) > 0;
+    }
+
+    /**
+     * The layout a request addresses through layouts/:id, blocks/:id, the layout_id of a new block, collections/:id or
+     * collections/items/:id, else null.
+     */
+    protected static function layoutAddressedBy( array $parts )
+    {
+        $layoutId = 0;
+        $layoutsIndex = array_search( 'layouts', $parts );
+        $blocksIndex = array_search( 'blocks', $parts );
+        if ( $layoutsIndex !== false )
+            $layoutId = isset( $parts[$layoutsIndex + 1] ) ? (int)$parts[$layoutsIndex + 1] : 0;
+        else if ( $blocksIndex !== false )
+        {
+            $blockId = isset( $parts[$blocksIndex + 1] ) ? (int)$parts[$blocksIndex + 1] : 0;
+            if ( $blockId > 0 )
+            {
+                $block = expLayoutsBlock::fetch( $blockId );
+                $layoutId = $block instanceof expLayoutsBlock ? (int)$block->attribute( 'layout_id' ) : 0;
+            }
+            else
+            {
+                $data = self::requestData();
+                $layoutId = isset( $data['layout_id'] ) && is_scalar( $data['layout_id'] ) ? (int)$data['layout_id'] : 0;
+            }
+        }
+        else if ( isset( $parts[0] ) && $parts[0] === 'collections' )
+            $layoutId = self::layoutIdOfCollection( $parts );
+        if ( $layoutId <= 0 )
+            return null;
+        $layout = expLayoutsLayout::fetch( $layoutId );
+        return $layout instanceof expLayoutsLayout ? $layout : null;
+    }
+
+    /**
+     * Every layout a change reaches: the one it addresses (layoutAddressedBy()) and, for a block route, the layouts the
+     * body places the block in: the layout_id of a move and the layout of a parent_block_id (add, copy, move). Layouts
+     * that do not exist are left out; an empty list means the change addresses no layout.
+     *
+     * @return expLayoutsLayout[]
+     */
+    protected static function layoutsReachedBy( array $parts )
+    {
+        $layouts = array();
+        $addressed = self::layoutAddressedBy( $parts );
+        if ( $addressed instanceof expLayoutsLayout )
+            $layouts[(int)$addressed->attribute( 'id' )] = $addressed;
+        if ( array_search( 'blocks', $parts ) === false )
+            return array_values( $layouts );
+
+        $data = self::requestData();
+        $layoutIds = array();
+        if ( isset( $data['layout_id'] ) && is_scalar( $data['layout_id'] ) )
+            $layoutIds[] = (int)$data['layout_id'];
+        if ( isset( $data['parent_block_id'] ) && is_scalar( $data['parent_block_id'] ) && (int)$data['parent_block_id'] > 0 )
+        {
+            $parentBlock = expLayoutsBlock::fetch( (int)$data['parent_block_id'] );
+            if ( $parentBlock instanceof expLayoutsBlock )
+                $layoutIds[] = (int)$parentBlock->attribute( 'layout_id' );
+        }
+        foreach ( $layoutIds as $layoutId )
+        {
+            if ( $layoutId <= 0 || isset( $layouts[$layoutId] ) )
+                continue;
+            $layout = expLayoutsLayout::fetch( $layoutId );
+            if ( $layout instanceof expLayoutsLayout )
+                $layouts[$layoutId] = $layout;
+        }
+        return array_values( $layouts );
+    }
+
+    /** The layout of the block a collection route (collections/:id, collections/items/:id) changes, else 0. */
+    protected static function layoutIdOfCollection( array $parts )
+    {
+        $collectionId = 0;
+        if ( isset( $parts[1] ) && $parts[1] === 'items' )
+        {
+            $item = isset( $parts[2] ) ? expLayoutsCollectionItem::fetch( (int)$parts[2] ) : null;
+            $collectionId = is_object( $item ) ? (int)$item->attribute( 'collection_id' ) : 0;
+        }
+        else if ( isset( $parts[1] ) )
+            $collectionId = (int)$parts[1];
+        if ( $collectionId <= 0 )
+            return 0;
+        $collection = expLayoutsCollection::fetch( $collectionId );
+        $block = is_object( $collection ) ? expLayoutsBlock::fetch( (int)$collection->attribute( 'block_id' ) ) : null;
+        return is_object( $block ) ? (int)$block->attribute( 'layout_id' ) : 0;
+    }
+
+    protected static function mainLanguageOf( $layout )
+    {
+        return (string)$layout->mainLanguageCode();
+    }
+
+    /** The refusal of a language that cannot take a translation of the layout, or null. */
+    protected static function translationLanguageRefusal( $language, $mainLanguage, $method )
+    {
+        if ( !expLayoutsBlockParameterTranslation::isValidLanguageCode( (string)$language ) )
+            return self::refusal( 400, 'invalid_language', 'This is not a language code.', $method );
+        if ( $mainLanguage === '' )
+            return self::refusal( 409, 'main_language', 'The layout has no main language, so it has no translations.', $method );
+        if ( $language === $mainLanguage )
+            return self::refusal( 409, 'main_language', 'The main language of the layout is edited in the block itself, not as a translation.', $method );
+        if ( !eZContentLanguage::fetchByLocale( $language ) )
+            return self::refusal( 400, 'unknown_language', 'The site has no content language ' . $language . '.', $method );
+        return null;
+    }
+
+    /** @return string[] the translatable parameters of the block's definition, list fields as "<list>.<field>" */
+    protected static function translatablePaths( $block )
+    {
+        $info = expLayoutsBlockHandlerFactory::getBlockInfo( (string)$block->attribute( 'definition_identifier' ) );
+        if ( !is_array( $info ) || !isset( $info['translatable_parameters'] ) || !is_array( $info['translatable_parameters'] ) )
+            return array();
+        return array_values( array_filter( $info['translatable_parameters'], 'is_string' ) );
+    }
+
+    /** The refusal when one of $names is not a translatable parameter of the block, or null. */
+    protected static function untranslatableRefusal( array $names, array $paths, $method )
+    {
+        $refused = array();
+        foreach ( $names as $name )
+        {
+            if ( !is_string( $name ) || !in_array( $name, $paths, true ) )
+                $refused[] = is_scalar( $name ) ? (string)$name : '?';
+        }
+        if ( !$refused )
+            return null;
+        return self::refusal( 422, 'not_translatable',
+            'These parameters cannot be translated for this block: ' . implode( ', ', array_unique( $refused ) ) . '. Nothing was saved.', $method );
+    }
+
+    /**
+     * The stored form of a translated value: the text for a parameter, a JSON list of texts for a field of a list
+     * parameter ("<list>.<field>", one entry per item in the order of the main list). Null for any other shape.
+     */
+    protected static function translationValue( $path, $value, $blockId )
+    {
+        if ( strpos( $path, '.' ) === false )
+        {
+            if ( $value === null )
+                return '';
+            return is_string( $value ) ? $value : null;
+        }
+
+        if ( $value === null || $value === '' )
+            return '';
+        if ( is_string( $value ) )
+            $value = json_decode( $value, true );
+        if ( !is_array( $value ) || !array_is_list( $value ) )
+            return null;
+        foreach ( $value as $index => $item )
+        {
+            if ( $item === null )
+                $value[$index] = '';
+            else if ( !is_string( $item ) )
+                return null;
+        }
+        $mainCount = 0;
+        foreach ( preg_split( '/\r\n|\r|\n/', (string)expLayoutsTranslationStatus::mainValue( (int)$blockId, $path ) ) as $line )
+        {
+            if ( trim( $line ) !== '' )
+                $mainCount++;
+        }
+        if ( count( $value ) !== $mainCount )
+            return null;
+        return json_encode( $value, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+    }
+
+    /** The answer of the translation routes: each translatable field with main text, translation and status. */
+    protected static function blockTranslationToArray( $block, $layout, $language, array $paths )
+    {
+        $blockId = (int)$block->attribute( 'id' );
+        $rows = expLayoutsBlockParameterTranslation::fetchByBlockAndLanguage( $blockId, $language );
+        $fields = array();
+        foreach ( $paths as $path )
+        {
+            $main = expLayoutsTranslationStatus::mainValue( $blockId, $path );
+            $row = isset( $rows[$path] ) ? $rows[$path] : null;
+            $fields[] = array(
+                'name' => $path,
+                'main' => (string)$main,
+                'value' => $row ? (string)$row->attribute( 'value' ) : '',
+                'status' => expLayoutsTranslationStatus::fieldStatus( $main, $row ),
+            );
+        }
+        return array(
+            'block_id' => $blockId,
+            'layout_id' => (int)$layout->attribute( 'id' ),
+            'language' => (string)$language,
+            'main_language' => self::mainLanguageOf( $layout ),
+            'fields' => $fields,
+            // whether the current user's edit policy allows this language, and which it allows (null: every language)
+            'editable' => expLayoutsLanguageAccess::canEdit( 'explayouts_ui_api', (string)$language ),
+            'editable_languages' => expLayoutsLanguageAccess::editableLanguages( 'explayouts_ui_api' ),
+        );
     }
 
     protected static function handleBlockCollections( $parts, $blocksIndex )
@@ -3539,11 +4075,15 @@ class expLayoutsUIApplicationApi
                 return self::response( array( 'error' => 'Missing import payload.' ), 400 );
 
             $error = '';
-            $layout = self::importLayout( $data, $error );
+            $report = array();
+            $layout = self::importLayout( $data, $error, $report );
             if ( !$layout instanceof expLayoutsLayout )
                 return self::response( array( 'error' => $error !== '' ? $error : 'Import failed.' ), $error === 'Import failed.' ? 500 : 400 );
 
-            return self::response( self::exportLayout( $layout ) );
+            $result = self::exportLayout( $layout );
+            // the languages of the file the site has no content language for: imported and kept
+            $result['import_report'] = array( 'unknown_languages' => isset( $report['unknown_languages'] ) ? $report['unknown_languages'] : array() );
+            return self::response( $result );
         }
 
         return self::response( array( 'error' => 'Unknown transfer action.' ), 404 );
@@ -3553,6 +4093,14 @@ class expLayoutsUIApplicationApi
     {
         $layoutId = (int)$layout->attribute( 'id' );
         $result = self::objectToArray( $layout );
+        // version 2: the main language of the layout and the translations of each block (a file without a version
+        // is an older one and imports without them)
+        $withTranslations = class_exists( 'expLayoutsTranslationTransfer' ) && method_exists( $layout, 'mainLanguageCode' );
+        if ( $withTranslations )
+        {
+            $result['version'] = 2;
+            $result['main_language'] = $layout->mainLanguageCode();
+        }
 
         $zones = array();
         foreach ( expLayoutsZone::fetchByLayout( $layoutId ) as $zone )
@@ -3571,6 +4119,11 @@ class expLayoutsUIApplicationApi
                 $blockData = self::objectToArray( $block );
                 $blockId = (int)$block->attribute( 'id' );
                 $blockData['parameters'] = self::listToArrays( expLayoutsBlockParameter::fetchByBlock( $blockId ) );
+                if ( $withTranslations )
+                {
+                    $translations = expLayoutsTranslationTransfer::exportBlock( $blockId );
+                    $blockData['translations'] = $translations ? $translations : new stdClass();
+                }
                 $blockData['collection'] = array();
                 $collection = expLayoutsCollection::fetchByBlock( $blockId );
                 if ( $collection instanceof expLayoutsCollection )
@@ -3629,7 +4182,7 @@ class expLayoutsUIApplicationApi
 
     /**
      * What keeps an export from being imported, before anything is written: an empty list when nothing does.
-     * Accepts this API's export (no version) and the one of explayouts' layout list ("version": 1).
+     * Accepts this API's export (no version, or 2) and the one of explayouts' layout list ("version": 1 or 2).
      *
      * @param mixed $data
      * @return string[]
@@ -3642,7 +4195,7 @@ class expLayoutsUIApplicationApi
         // explayouts without it
         if ( class_exists( 'expLayoutsImporter' ) && method_exists( 'expLayoutsImporter', 'validate' ) )
             return expLayoutsImporter::validate( $data );
-        if ( isset( $data['version'] ) && (int)$data['version'] !== 1 )
+        if ( isset( $data['version'] ) && !in_array( (int)$data['version'], array( 1, 2 ), true ) )
             return array( 'Unsupported export version.' );
         foreach ( array( 'identifier', 'name', 'layout_type' ) as $key )
         {
@@ -3707,9 +4260,10 @@ class expLayoutsUIApplicationApi
      *
      * @param mixed $data
      * @param string &$error why nothing was imported
+     * @param array &$report "unknown_languages": the languages of the file the site has no content language for
      * @return expLayoutsLayout|false
      */
-    protected static function importLayout( $data, &$error = null )
+    protected static function importLayout( $data, &$error = null, &$report = null )
     {
         $problems = self::importProblems( $data );
         if ( $problems )
@@ -3718,11 +4272,12 @@ class expLayoutsUIApplicationApi
             return false;
         }
 
+        $report = array( 'unknown_languages' => array() );
         $db = eZDB::instance();
         $db->begin();
         try
         {
-            $layout = self::writeImportedLayout( $data );
+            $layout = self::writeImportedLayout( $data, $report['unknown_languages'] );
         }
         catch ( Throwable $e )
         {
@@ -3744,7 +4299,7 @@ class expLayoutsUIApplicationApi
         return $layout;
     }
 
-    protected static function writeImportedLayout( array $data )
+    protected static function writeImportedLayout( array $data, array &$unknownLanguages = array() )
     {
         $identifier = (string)$data['identifier'];
         $existing = expLayoutsLayout::fetchByIdentifier( $identifier, 2 );
@@ -3753,6 +4308,9 @@ class expLayoutsUIApplicationApi
 
         $layout = expLayoutsLayout::create( $identifier, (string)$data['name'], $data['layout_type'] );
         $layout->setAttribute( 'status', 1 );
+        // the main language the file names; a file without one leaves the site's
+        if ( class_exists( 'expLayoutsTranslationTransfer' ) )
+            expLayoutsTranslationTransfer::applyMainLanguage( $layout, $data, $unknownLanguages );
         $layout->store();
         $layoutId = (int)$layout->attribute( 'id' );
 
@@ -3798,6 +4356,9 @@ class expLayoutsUIApplicationApi
 
                 foreach ( self::importParameterMap( isset( $blockData['parameters'] ) ? $blockData['parameters'] : array() ) as $paramName => $paramValue )
                     expLayoutsBlockParameter::set( $blockId, $paramName, $paramValue );
+
+                if ( isset( $blockData['translations'] ) && class_exists( 'expLayoutsTranslationTransfer' ) )
+                    expLayoutsTranslationTransfer::importBlock( $blockId, $blockData['translations'], $unknownLanguages );
 
                 // an empty list (this API's export) or false (explayouts') is no collection
                 if ( isset( $blockData['collection'] ) && is_array( $blockData['collection'] ) && $blockData['collection'] )
@@ -4040,6 +4601,10 @@ class expLayoutsUIApplicationApi
             $item = eZPersistentObject::fetchObject( $def, null, array( 'id' => $itemId ) );
             if ( !$item instanceof expLayoutsCollectionItem )
                 return self::response( array( 'error' => 'Collection item not found.' ), 404 );
+
+            // The access checks look at the layout of the collection in the address, so the item must be one of its own.
+            if ( (int)$item->attribute( 'collection_id' ) !== (int)$collectionId )
+                return self::response( array( 'error' => 'Item does not belong to this collection.' ), 404 );
 
             if ( $method === 'GET' )
                 return self::response( self::objectToArray( $item ) );
