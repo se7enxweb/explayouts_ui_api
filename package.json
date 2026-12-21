@@ -25,10 +25,10 @@
     "lowlight": "3.3.0"
   },
   "devDependencies": {
-    "@happy-dom/global-registrator": "20.14.6",
+    "@happy-dom/global-registrator": "21.0.4",
     "acorn": "8.15.0",
     "esbuild": "0.28.2",
-    "happy-dom": "20.14.6",
+    "happy-dom": "21.0.4",
     "jquery": "4.0.0"
   }
 }
