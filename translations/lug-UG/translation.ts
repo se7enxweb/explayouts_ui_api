@@ -1117,6 +1117,10 @@
         <translation>URL y&apos;ekifaananyi</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Ekifaananyi (ID ya nodi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Ekigambo ekirala</translation>
     </message>

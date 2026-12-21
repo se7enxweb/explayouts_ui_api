@@ -1117,6 +1117,10 @@
         <translation>I-URL yomfanekiso</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Umfanekiso (ID yendawo yomthi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Isicatshulwa se-alt</translation>
     </message>

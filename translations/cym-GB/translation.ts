@@ -1117,6 +1117,10 @@
         <translation>URL y ddelwedd</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Delwedd (ID y nod)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Testun amgen</translation>
     </message>

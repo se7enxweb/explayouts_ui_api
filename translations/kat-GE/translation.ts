@@ -1117,6 +1117,10 @@
         <translation>სურათის URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>სურათი (კვანძის ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ალტერნატიული ტექსტი</translation>
     </message>

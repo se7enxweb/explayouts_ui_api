@@ -1117,6 +1117,10 @@
         <translation>URL obrázku</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Obrázek (ID uzlu)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternativní text</translation>
     </message>

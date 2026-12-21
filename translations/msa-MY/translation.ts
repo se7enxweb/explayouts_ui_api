@@ -1117,6 +1117,10 @@
         <translation>URL imej</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Imej (ID nod)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Teks alt</translation>
     </message>

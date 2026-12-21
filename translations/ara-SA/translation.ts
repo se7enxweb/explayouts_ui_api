@@ -1117,6 +1117,10 @@
         <translation>رابط الصورة</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>صورة (ID العقدة)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>النص البديل</translation>
     </message>

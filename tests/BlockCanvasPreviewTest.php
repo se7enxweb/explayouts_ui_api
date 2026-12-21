@@ -251,7 +251,8 @@ class BlockCanvasPreviewTest extends TestCase
 
         $reference = $sources( dirname( __DIR__ ) . '/translations/eng-US/translation.ts' );
         foreach ( array( 'Thumbnails per row/slide', 'Enable lightbox', 'Image attribute identifier', 'Thumbnail size alias',
-                         'Use vertical whitespace', 'Wrap in container', 'Grid gallery', 'Sushi bar', 'Regular' ) as $text )
+                         'Use vertical whitespace', 'Wrap in container', 'Grid gallery', 'Sushi bar', 'Regular',
+                         'Image (node ID)' ) as $text )
             $this->assertContains( $text, $reference );
         $this->assertSame( count( $reference ), count( array_unique( $reference ) ), 'no source twice' );
 

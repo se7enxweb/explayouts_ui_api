@@ -1117,6 +1117,10 @@
         <translation>URL ຮູບພາບ</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ຮູບພາບ (ID ໂນດ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ຂໍ້ຄວາມທົດແທນ</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>છબી URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>છબી (નોડ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>વૈકલ્પિક ટેક્સ્ટ</translation>
     </message>

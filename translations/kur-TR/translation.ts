@@ -1117,6 +1117,10 @@
         <translation>URL-ya wêneyê</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Wêne (ID-ya girêkê)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Nivîsa alternatîf</translation>
     </message>

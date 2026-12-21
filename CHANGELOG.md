@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.48 (2026-12-21)
+
+### Updated
+
+- **"Image (node ID)" is translated in the editor.** The parameter `image_node` that explayouts 1.5 gives the image,
+  card, hero, about, features and lead blocks is now in every catalogue (context
+  `design/standard/explayouts_ui_api/parameters`), next to "Image URL", in each language built from that catalogue's
+  own words for the image and the node ID (German "Bild (Knoten-ID)"). `BlockCanvasPreviewTest` now names it among
+  the parameter texts that every catalogue must carry. Reported by vmeyke (issue #33).
+
 ## 1.3.47 (2026-12-15)
 
 ### Added

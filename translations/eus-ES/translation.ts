@@ -1117,6 +1117,10 @@
         <translation>Irudiaren URLa</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Irudia (nodoaren IDa)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Ordezko testua</translation>
     </message>

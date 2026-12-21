@@ -1117,6 +1117,10 @@
         <translation>د انځور URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>انځور (د غوټې ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>بدیل متن</translation>
     </message>

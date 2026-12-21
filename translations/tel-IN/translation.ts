@@ -1117,6 +1117,10 @@
         <translation>చిత్రం URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>చిత్రం (నోడ్ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ప్రత్యామ్నాయ వచనం</translation>
     </message>

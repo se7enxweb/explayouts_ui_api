@@ -1117,6 +1117,10 @@
         <translation>Rasm URL manzili</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Rasm (tugun ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Muqobil matn</translation>
     </message>

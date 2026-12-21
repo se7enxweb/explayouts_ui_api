@@ -1117,6 +1117,10 @@
         <translation>ചിത്രത്തിന്റെ URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ചിത്രം (നോഡ് ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ആൾട്ട് ടെക്സ്റ്റ്</translation>
     </message>

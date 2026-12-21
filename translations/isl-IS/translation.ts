@@ -1117,6 +1117,10 @@
         <translation>Vefslóð myndar</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Mynd (kenni hnúts)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt-texti</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URL រូបភាព</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>រូបភាព (ID ថ្នាំង)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>អត្ថបទជំនួស</translation>
     </message>

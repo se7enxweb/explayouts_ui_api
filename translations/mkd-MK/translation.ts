@@ -1117,6 +1117,10 @@
         <translation>URL на сликата</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Слика (ID на јазолот)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Алтернативен текст</translation>
     </message>

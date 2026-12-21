@@ -1117,6 +1117,10 @@
         <translation>URL ya mbica</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Mbica (ID ya nodi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Andĩko rĩa gũtũrĩra</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Resim URL&apos;si</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Resim (düğüm kimliği)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatif metin</translation>
     </message>

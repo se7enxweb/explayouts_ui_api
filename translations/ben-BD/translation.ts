@@ -1117,6 +1117,10 @@
         <translation>ছবির URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ছবি (নোড ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>বিকল্প টেক্সট</translation>
     </message>

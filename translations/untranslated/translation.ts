@@ -1117,6 +1117,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation type="unfinished"></translation>
     </message>

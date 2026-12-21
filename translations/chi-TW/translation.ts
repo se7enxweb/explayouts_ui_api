@@ -1117,6 +1117,10 @@
         <translation>圖片 URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>圖片 (節點 ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>替代文字</translation>
     </message>

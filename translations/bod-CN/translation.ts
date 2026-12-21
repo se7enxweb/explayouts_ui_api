@@ -1117,6 +1117,10 @@
         <translation>པར་རིས་ URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>པར་རིས། (མདུད་ཚེག ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ཚབ་ཡིག</translation>
     </message>

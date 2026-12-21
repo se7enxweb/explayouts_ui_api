@@ -1117,6 +1117,10 @@
         <translation>URL àwòrán</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Àwòrán (ID ọ̀pá ìsopọ̀)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Ọ̀rọ̀ àfidípò</translation>
     </message>

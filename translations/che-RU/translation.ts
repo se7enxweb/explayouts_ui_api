@@ -1117,6 +1117,10 @@
         <translation>Суртан URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Сурт (шад ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt-текст</translation>
     </message>

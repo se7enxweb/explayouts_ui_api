@@ -1117,6 +1117,10 @@
         <translation>URL ya elilingi</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Elilingi (ID ya nœud)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Makomi ya alt</translation>
     </message>

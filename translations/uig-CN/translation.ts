@@ -1117,6 +1117,10 @@
         <translation>رەسىم URL ى</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>رەسىم (تۈگۈن ID سى)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>كەم تولدۇرغۇچ تېكىست</translation>
     </message>

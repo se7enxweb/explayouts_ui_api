@@ -1117,6 +1117,10 @@
         <translation>画像の URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>画像 (ノードID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>代替テキスト</translation>
     </message>

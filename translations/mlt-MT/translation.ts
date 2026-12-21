@@ -1117,6 +1117,10 @@
         <translation>URL tal-immaġni</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Immaġni (ID tan-nodu)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Test alternattiv</translation>
     </message>

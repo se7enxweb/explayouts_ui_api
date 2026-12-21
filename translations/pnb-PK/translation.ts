@@ -1117,6 +1117,10 @@
         <translation>تصویر URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>تصویر (نوڈ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ALT ٹیکسٹ</translation>
     </message>

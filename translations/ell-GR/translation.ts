@@ -1117,6 +1117,10 @@
         <translation>URL εικόνας</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Εικόνα (αναγνωριστικό κόμβου)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Εναλλακτικό κείμενο</translation>
     </message>

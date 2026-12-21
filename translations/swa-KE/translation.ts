@@ -1117,6 +1117,10 @@
         <translation>URL ya picha</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Picha (kitambulisho cha nodi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Maandishi mbadala</translation>
     </message>

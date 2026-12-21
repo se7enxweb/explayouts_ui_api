@@ -1117,6 +1117,10 @@
         <translation>URL na híomhá</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Íomhá (aitheantas an nóid)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Téacs malartach</translation>
     </message>

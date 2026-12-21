@@ -1117,6 +1117,10 @@
         <translation>Պատկերի URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Պատկեր (հանգույցի ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Այլընտրանքային տեքստ</translation>
     </message>

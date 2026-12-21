@@ -1117,6 +1117,10 @@
         <translation>Paveikslėlio URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Paveikslėlis (mazgo ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatyvusis tekstas</translation>
     </message>

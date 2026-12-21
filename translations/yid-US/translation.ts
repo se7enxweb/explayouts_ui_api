@@ -1117,6 +1117,10 @@
         <translation>בילד־URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>בילד (קנופּ־ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>אַלט־טעקסט</translation>
     </message>

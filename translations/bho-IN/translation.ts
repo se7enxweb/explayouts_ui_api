@@ -1117,6 +1117,10 @@
         <translation>फोटो URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>फोटो (नोड ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt पाठ</translation>
     </message>

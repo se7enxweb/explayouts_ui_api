@@ -1117,6 +1117,10 @@
         <translation>URL wobraza</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Wobraz (ID suka)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatiwny tekst</translation>
     </message>

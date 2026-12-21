@@ -1117,6 +1117,10 @@
         <translation>प्रतिमा URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>प्रतिमा (नोड ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>पर्यायी मजकूर</translation>
     </message>

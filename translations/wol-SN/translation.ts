@@ -1117,6 +1117,10 @@
         <translation>URL bu nataal</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Nataal (ID bu noo)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Mbind mu nataal (alt)</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URL hình ảnh</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Hình ảnh (ID nút)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Văn bản thay thế</translation>
     </message>

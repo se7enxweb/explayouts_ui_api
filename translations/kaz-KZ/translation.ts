@@ -1117,6 +1117,10 @@
         <translation>Сурет URL мекенжайы</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Сурет (түйін ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Балама мәтін</translation>
     </message>

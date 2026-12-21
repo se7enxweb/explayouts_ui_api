@@ -1117,6 +1117,10 @@
         <translation>ਚਿੱਤਰ URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ਚਿੱਤਰ (ਨੋਡ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ਵਿਕਲਪਿਕ ਟੈਕਸਟ</translation>
     </message>

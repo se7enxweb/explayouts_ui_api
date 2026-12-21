@@ -1117,6 +1117,10 @@
         <translation>URL kiʻi</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Kiʻi (ID hīpuʻu)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Kikokikona ʻē aʻe</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Şəkil URL-i</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Şəkil (Düyün ID-si)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternativ mətn</translation>
     </message>
