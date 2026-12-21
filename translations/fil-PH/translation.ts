@@ -1117,6 +1117,10 @@
         <translation>URL ng larawan</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Larawan (node ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt text</translation>
     </message>

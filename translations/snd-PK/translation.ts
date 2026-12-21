@@ -1117,6 +1117,10 @@
         <translation>تصوير URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>تصوير (نوڊ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>متبادل متن</translation>
     </message>

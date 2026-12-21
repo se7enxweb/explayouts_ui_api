@@ -1117,6 +1117,10 @@
         <translation>URL تصویر</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>تصویر (ID گره)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>متن جایگزین</translation>
     </message>

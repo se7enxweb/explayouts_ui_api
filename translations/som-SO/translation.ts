@@ -1117,6 +1117,10 @@
         <translation>URL-ka sawirka</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Sawir (ID-ga node-ka)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Qoraalka beddelka</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>तस्बिर URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>तस्बिर (नोड ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>वैकल्पिक पाठ</translation>
     </message>

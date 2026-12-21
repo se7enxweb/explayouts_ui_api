@@ -1117,6 +1117,10 @@
         <translation>이미지 URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>이미지 (노드 ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>대체 텍스트</translation>
     </message>

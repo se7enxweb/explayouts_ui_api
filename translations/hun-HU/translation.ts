@@ -1117,6 +1117,10 @@
         <translation>Kép URL-címe</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Kép (csomópont-azonosító)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Helyettesítő szöveg</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URLی وێنە</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>وێنە (ID ی گرێ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>دەقی جێگرەوە</translation>
     </message>

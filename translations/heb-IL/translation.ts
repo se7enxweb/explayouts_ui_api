@@ -1119,6 +1119,10 @@
         <translation>כתובת תמונה</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>תמונה (מזהה צומת)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>טקסט חלופי</translation>
     </message>

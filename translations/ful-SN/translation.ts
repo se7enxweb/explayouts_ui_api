@@ -1117,6 +1117,10 @@
         <translation>URL natal</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Natal (Nokkuure ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Binndol alt</translation>
     </message>

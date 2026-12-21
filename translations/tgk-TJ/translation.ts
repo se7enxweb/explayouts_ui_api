@@ -1117,6 +1117,10 @@
         <translation>URL-и тасвир</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Тасвир (ID-и гиреҳ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Матни ивазкунанда</translation>
     </message>

@@ -1120,6 +1120,10 @@
         <translation>URL imaginis</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Imago (signum nodi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Textus alternus</translation>
     </message>

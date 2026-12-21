@@ -1117,6 +1117,10 @@
         <translation>படத்தின் URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>படம் (முனை ஐடி)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>மாற்று உரை</translation>
     </message>

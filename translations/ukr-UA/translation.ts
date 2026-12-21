@@ -1117,6 +1117,10 @@
         <translation>URL зображення</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Зображення (ID вузла)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Альтернативний текст</translation>
     </message>

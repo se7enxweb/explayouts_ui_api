@@ -1117,6 +1117,10 @@
         <translation>Attēla URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Attēls (mezgla ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatīvais teksts</translation>
     </message>

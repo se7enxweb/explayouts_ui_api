@@ -1117,6 +1117,10 @@
         <translation>Зургийн URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Зураг (зангилааны ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Альт бичвэр</translation>
     </message>

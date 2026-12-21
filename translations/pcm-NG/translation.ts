@@ -1117,6 +1117,10 @@
         <translation>Picture URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Picture (node ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt text</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Suratyň URL-i</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Surat (düwün ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatiw tekst</translation>
     </message>

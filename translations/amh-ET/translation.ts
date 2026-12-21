@@ -1117,6 +1117,10 @@
         <translation>የምስል URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ምስል (የመስቀለኛ ነጥብ መታወቂያ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>አማራጭ ጽሑፍ</translation>
     </message>

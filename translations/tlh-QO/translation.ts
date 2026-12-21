@@ -1120,6 +1120,10 @@
         <translation>mIllogh URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>mIllogh (vav ngu'meH)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>latlh ghItlh</translation>
     </message>

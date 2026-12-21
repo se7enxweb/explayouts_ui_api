@@ -1117,6 +1117,10 @@
         <translation>Mfonini URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Mfonini (nkɔmmɔbea ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Nsɛm a ɛsi anan</translation>
     </message>

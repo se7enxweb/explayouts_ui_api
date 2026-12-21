@@ -1117,6 +1117,10 @@
         <translation>URL e imazhit</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Imazh (ID-ja e nyjes)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Teksti alternativ</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URL ስእሊ</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ስእሊ (ID መስቀለኛ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ተለዋጪ ጽሑፍ</translation>
     </message>

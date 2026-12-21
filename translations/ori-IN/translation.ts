@@ -1117,6 +1117,10 @@
         <translation>ଛବି URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ଛବି (ନୋଡ୍ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ବିକଳ୍ପ ପାଠ୍ୟ</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Kuvan URL-osoite</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Kuva (solmun tunnus)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Vaihtoehtoinen teksti</translation>
     </message>

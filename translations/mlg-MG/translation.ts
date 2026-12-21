@@ -1117,6 +1117,10 @@
         <translation>URL an&apos;ny sary</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Sary (ID-n'ny fihaonana)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Lahatsoratra solo</translation>
     </message>

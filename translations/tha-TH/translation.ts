@@ -1117,6 +1117,10 @@
         <translation>URL รูปภาพ</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>รูปภาพ (ID โหนด)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ข้อความแทน</translation>
     </message>

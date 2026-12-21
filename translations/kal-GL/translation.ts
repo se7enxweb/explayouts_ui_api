@@ -1117,6 +1117,10 @@
         <translation>Assip URL-ia</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Assi (inissisimaffiup ID-ia)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt-allagaq</translation>
     </message>

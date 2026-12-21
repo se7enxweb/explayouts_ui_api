@@ -1117,6 +1117,10 @@
         <translation>छवि URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>छवि (नोड ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>वैकल्पिक पाठ</translation>
     </message>

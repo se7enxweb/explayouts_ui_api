@@ -1117,6 +1117,10 @@
         <translation>රූප URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>රූපය (නෝඩ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>විකල්ප පෙළ</translation>
     </message>

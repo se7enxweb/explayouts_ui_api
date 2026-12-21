@@ -1117,6 +1117,10 @@
         <translation>Сүрөттүн URL-и</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Сүрөт (түйүндүн ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Альтернативдүү текст</translation>
     </message>

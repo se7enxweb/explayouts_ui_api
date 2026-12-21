@@ -1117,6 +1117,10 @@
         <translation>URL sa hulagway</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Hulagway (ID sa node)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt text</translation>
     </message>

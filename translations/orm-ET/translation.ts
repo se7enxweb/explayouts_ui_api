@@ -1117,6 +1117,10 @@
         <translation>URL suuraa</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Suuraa (ID noodii)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Barruu bakka bu&apos;aa</translation>
     </message>

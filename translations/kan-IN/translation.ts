@@ -1117,6 +1117,10 @@
         <translation>ಚಿತ್ರ URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ಚಿತ್ರ (ನೋಡ್ ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ಪರ್ಯಾಯ ಪಠ್ಯ</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Рәсемнең URL адресы</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Рәсем (төен ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Альтернатив текст</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>Pildi URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Pilt (sõlme ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alternatiivtekst</translation>
     </message>

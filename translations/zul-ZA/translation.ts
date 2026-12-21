@@ -1117,6 +1117,10 @@
         <translation>I-URL yesithombe</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Isithombe (I-ID yendawo yomsuka)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Umbhalo ophambanayo</translation>
     </message>

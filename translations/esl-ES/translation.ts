@@ -1117,6 +1117,10 @@
         <translation>URL de la imagen</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Imagen (ID del nudo)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Texto alternativo</translation>
     </message>

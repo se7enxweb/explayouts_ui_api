@@ -1117,6 +1117,10 @@
         <translation>URL yemufananidzo</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Mufananidzo (ID yenodhi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Mavara ekutsiva</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URL gambar</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Gambar (ID simpul)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Teks alt</translation>
     </message>

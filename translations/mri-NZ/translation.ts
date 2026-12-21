@@ -1117,6 +1117,10 @@
         <translation>URL atahanga</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Atahanga (ID pona)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Kuputuhi atu</translation>
     </message>

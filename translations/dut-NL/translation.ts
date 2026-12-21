@@ -1117,6 +1117,10 @@
         <translation>Afbeeldings-URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Afbeelding (node-ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt-tekst</translation>
     </message>

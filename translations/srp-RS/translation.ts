@@ -1117,6 +1117,10 @@
         <translation>URL слике</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Слика (ID чвора)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Алтернативни текст</translation>
     </message>

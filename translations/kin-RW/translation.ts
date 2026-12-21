@@ -1117,6 +1117,10 @@
         <translation>URL y&apos;ifoto</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Ifoto (ID y'ingingo)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Umwandiko usimbura</translation>
     </message>

@@ -1117,6 +1117,10 @@
         <translation>URL slike</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Slika (ID vozlišča)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Nadomestno besedilo</translation>
     </message>

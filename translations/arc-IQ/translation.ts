@@ -1117,6 +1117,10 @@
         <translation>URL דצורתא</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>צורתא (ID דקטרא)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>כתיבתא חלופיתא</translation>
     </message>

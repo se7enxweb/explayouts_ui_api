@@ -1117,6 +1117,10 @@
         <translation>URL na hoto</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Hoto (ID na kumburi)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Rubutun maye na hoto</translation>
     </message>

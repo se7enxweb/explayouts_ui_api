@@ -1117,6 +1117,10 @@
         <translation>URL ܕܨܘܪܬܐ</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ܨܘܪܬܐ (ID ܕܩܛܪܐ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>ܟܬܝܒܬܐ ܚܠܘܦܝܬܐ</translation>
     </message>

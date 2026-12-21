@@ -1117,6 +1117,10 @@
         <translation>ပုံ URL</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>ပုံ (နုဒ် ID)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Alt စာသား</translation>
     </message>

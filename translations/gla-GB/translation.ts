@@ -1117,6 +1117,10 @@
         <translation>URL an deilbh</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Dealbh (ID an nòid)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Teacsa alt</translation>
     </message>

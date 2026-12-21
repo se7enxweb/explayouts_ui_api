@@ -1117,6 +1117,10 @@
         <translation>URL foto</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Foto (ID nọdụ)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Ederede ọzọ</translation>
     </message>

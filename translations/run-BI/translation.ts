@@ -1117,6 +1117,10 @@
         <translation>URL y&apos;ishusho</translation>
     </message>
     <message>
+        <source>Image (node ID)</source>
+        <translation>Ishusho (ID y'ihuriro)</translation>
+    </message>
+    <message>
         <source>Alt text</source>
         <translation>Inyandiko isubirira</translation>
     </message>
