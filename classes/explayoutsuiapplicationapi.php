@@ -429,7 +429,7 @@ class expLayoutsUIApplicationApi
      * ItemViewTypes[] of [BlockDefinition_<identifier>]); with an explayouts
      * that has no itemViewTypes() yet, the handler's own list.
      */
-    protected static function blockItemViewTypes( $definitionIdentifier )
+    public static function blockItemViewTypes( $definitionIdentifier )
     {
         if ( method_exists( 'expLayoutsBlockHandlerFactory', 'itemViewTypes' ) )
             return (array)expLayoutsBlockHandlerFactory::itemViewTypes( (string)$definitionIdentifier );
@@ -631,6 +631,8 @@ class expLayoutsUIApplicationApi
                 $name = $identifier;
 
             $layout = $service->create( $identifier, $name, $layoutType );
+            if ( $layout && isset( $data['description'] ) && is_string( $data['description'] ) && trim( $data['description'] ) !== '' )
+                $layout = $service->update( (int)$layout->attribute( 'id' ), array( 'description' => trim( $data['description'] ) ) );
             return self::response( self::layoutToArray( $layout ), 201 );
         }
 
@@ -654,6 +656,20 @@ class expLayoutsUIApplicationApi
             if ( !$layout )
                 return self::response( array( 'error' => 'Layout not found.' ), 404 );
             return self::response( self::layoutToArray( $layout ), 201 );
+        }
+
+        // the name and the description, from the dialog of the header (layouts/:id/form/edit)
+        if ( $id > 0 && $sub === '' && in_array( $method, array( 'POST', 'PUT', 'PATCH' ), true ) )
+        {
+            $data = array_intersect_key( self::requestData(), array( 'name' => 1, 'description' => 1 ) );
+            $data = array_map( 'trim', array_filter( $data, 'is_string' ) );
+            $draft = $data ? self::loadLayoutForApi( $service, $id, 'loadDraft' ) : null;
+            if ( $data && ( !$draft || (int)$draft->attribute( 'status' ) !== 1 ) )
+                return self::response( array( 'error' => 'Layout not found.' ), 404 );
+            if ( isset( $data['name'] ) && $data['name'] === '' )
+                return self::response( array( 'error' => 'Name is required.' ), 422 );
+            if ( $draft )
+                return self::response( self::layoutToArray( $service->update( (int)$draft->attribute( 'id' ), $data ) ) );
         }
 
         if ( $id > 0 )
@@ -1185,6 +1201,13 @@ class expLayoutsUIApplicationApi
                     self::placeBlockAt( $block, $requestedPosition );
 
                 self::saveBlockParameters( $block, isset( $data['parameters'] ) && is_array( $data['parameters'] ) ? $data['parameters'] : array() );
+
+                if ( isset( $data['settings'] ) && is_array( $data['settings'] ) && expLayoutsUIDisplaySettings::isAvailable() )
+                {
+                    $error = expLayoutsUIDisplaySettings::saveBlock( $block, $data['settings'] );
+                    if ( $error !== '' )
+                        return self::response( array( 'error' => $error ), 422 );
+                }
             }
 
             return self::response( self::blockToArray( $block ) );
@@ -1832,6 +1855,7 @@ class expLayoutsUIApplicationApi
             if ( $method === 'GET' )
                 return self::response( self::resolveCollectionItem( $item, $collection ) );
 
+            self::beforeItemsChange( $collectionId );
             if ( $method === 'PUT' )
             {
                 $data = self::requestData();
@@ -1844,12 +1868,14 @@ class expLayoutsUIApplicationApi
                 $item->store();
                 if ( isset( $data['position'] ) )
                     self::placeCollectionItem( $collection, $item, (int)$data['position'] );
+                self::afterItemsChange( $collectionId );
                 return self::response( self::resolveCollectionItem( $item, $collection ) );
             }
 
             if ( $method === 'DELETE' )
             {
                 $item->remove();
+                self::afterItemsChange( $collectionId );
                 return self::response( self::collectionResult( $collection, $block ) );
             }
 
@@ -1865,6 +1891,7 @@ class expLayoutsUIApplicationApi
         {
             $data = self::requestData();
             $created = array();
+            self::beforeItemsChange( $collectionId );
 
             if ( isset( $data['items'] ) && is_array( $data['items'] ) )
             {
@@ -1885,6 +1912,7 @@ class expLayoutsUIApplicationApi
                     $created[] = self::resolveCollectionItem( $newItem, $collection );
                 }
             }
+            self::afterItemsChange( $collectionId );
 
             return self::response( self::collectionResult( $collection, $block ) );
         }
@@ -1893,6 +1921,7 @@ class expLayoutsUIApplicationApi
         {
             $db = eZDB::instance();
             $db->query( 'DELETE FROM explayouts_collection_item WHERE collection_id = ' . $collectionId );
+            self::afterItemsChange( $collectionId );
             return self::response( self::collectionResult( $collection, $block ) );
         }
 
@@ -2037,10 +2066,27 @@ class expLayoutsUIApplicationApi
         }
     }
 
+    /** The mark in the header of a block that is hidden or shown between two times only; '' for any other. */
+    protected static function blockDisplayBadge( $block )
+    {
+        if ( !$block instanceof expLayoutsBlock || !expLayoutsUIDisplaySettings::isAvailable() )
+            return '';
+        $settings = expLayoutsExtraFields::ofBlock( $block );
+        $state = expLayoutsUIDisplaySettings::state( $settings['config'] );
+        if ( $state['visibility'] === 'visible' )
+            return '';
+        $text = $state['visibility'] === 'hidden' ? ezpI18n::tr( 'design/standard/explayouts_ui_api/form_display', 'Hidden' )
+            : ( $state['shown'] ? ezpI18n::tr( 'design/standard/explayouts_ui_api/form_display', 'Scheduled, shown now' )
+                : ezpI18n::tr( 'design/standard/explayouts_ui_api/form_display', 'Scheduled, not shown now' ) );
+        return '<div class="exp-display-badge">' . htmlspecialchars( $text, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>';
+    }
+
     public static function renderBlockHtml( $block, $placeholders = array() )
     {
         $name = (string)$block->attribute( 'name' );
-        $prepared = expLayoutsRenderer::prepareBlock( $block );
+        // also what a hidden block holds: it is edited here
+        $prepared = expLayoutsRenderer::prepareBlock( $block, true, null, true );
+        $badge = self::blockDisplayBadge( $block );
         $values = is_array( $prepared ) && isset( $prepared['values'] ) ? $prepared['values'] : array();
         $definition = (string)$block->attribute( 'definition_identifier' );
 
@@ -2097,7 +2143,7 @@ class expLayoutsUIApplicationApi
                 '<div class="block-header">' .
                     '<div class="handle" title="Move block"><i class="material-icons">drag_handle</i></div>' .
                     '<div class="template_name">' . htmlspecialchars( $viewType, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>' .
-                    '<div class="name">' . htmlspecialchars( $name, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>' .
+                    '<div class="name">' . htmlspecialchars( $name, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>' . $badge .
                     '<div class="dropdown">' .
                         '<button class="dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' .
                             '<i class="material-icons">more_horiz</i>' .
@@ -2282,7 +2328,7 @@ class expLayoutsUIApplicationApi
             '<div class="block-header">' .
                 '<div class="handle" title="Move block"><i class="material-icons">drag_handle</i></div>' .
                 '<div class="template_name">' . $viewTypeName . '</div>' .
-                '<div class="name">' . htmlspecialchars( $name, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>' .
+                '<div class="name">' . htmlspecialchars( $name, ENT_QUOTES | ENT_SUBSTITUTE | ENT_HTML401 ) . '</div>' . $badge .
                 '<div class="dropdown">' .
                     '<button class="dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">' .
                         '<i class="material-icons">more_horiz</i>' .
@@ -3075,6 +3121,9 @@ class expLayoutsUIApplicationApi
         $blockId = (int)$block->attribute( 'id' );
         foreach ( $parameters as $name => $value )
         {
+            // the copy of the display settings is not a parameter (expLayoutsExtraFields)
+            if ( trim( $name ) === '_exp_fields' )
+                continue;
             if ( is_array( $value ) )
             {
                 if ( isset( $value['_self'] ) )
@@ -3082,7 +3131,7 @@ class expLayoutsUIApplicationApi
 
                 foreach ( $value as $childName => $childValue )
                 {
-                    if ( $childName === '_self' )
+                    if ( $childName === '_self' || trim( $childName ) === '_exp_fields' )
                         continue;
                     if ( is_array( $childValue ) )
                         $childValue = json_encode( $childValue );
@@ -3151,6 +3200,7 @@ class expLayoutsUIApplicationApi
         {
             $parameters[(string)$param->attribute( 'name' )] = json_decode( (string)$param->attribute( 'value' ), true ) !== null ? json_decode( (string)$param->attribute( 'value' ), true ) : (string)$param->attribute( 'value' );
         }
+        unset( $parameters['_exp_fields'] ); // the copy of the display settings is not a parameter
 
         $collections = self::blockCollections( $block, $blockInfo );
 
@@ -3328,13 +3378,35 @@ class expLayoutsUIApplicationApi
             'position' => (int)$item->attribute( 'position' ),
             'name' => $name,
             'is_dynamic' => false,
-            'visible' => true,
             'cms_visible' => $cmsVisible,
             'can_remove_item' => true,
             'cms_url' => $cmsUrl,
             'url' => $urlAlias,
             'slot_id' => null,
-        );
+        ) + self::itemDisplay( $item );
+    }
+
+    /** The display settings of an item as the editor marks them: whether it is shown now, and its own view type. */
+    protected static function itemDisplay( $item )
+    {
+        $settings = expLayoutsUIDisplaySettings::ofItem( $item );
+        $state = expLayoutsUIDisplaySettings::isAvailable() ? expLayoutsUIDisplaySettings::state( $settings['config'] )
+            : array( 'shown' => true, 'visibility' => 'visible' );
+        return array( 'visible' => $state['shown'], 'visibility' => $state['visibility'], 'item_view_type' => $settings['view_type'] );
+    }
+
+    /** The items of a collection are about to change: what an older server wrote about them is taken over first. */
+    protected static function beforeItemsChange( $collectionId )
+    {
+        if ( expLayoutsUIDisplaySettings::isAvailable() )
+            expLayoutsExtraFields::adoptCollection( (int)$collectionId );
+    }
+
+    /** The items of a collection changed: older servers on the same database are told. */
+    protected static function afterItemsChange( $collectionId )
+    {
+        if ( expLayoutsUIDisplaySettings::isAvailable() )
+            expLayoutsExtraFields::itemsChanged( (int)$collectionId );
     }
 
     public static function collectionResult( $collection, $block )
@@ -3380,13 +3452,19 @@ class expLayoutsUIApplicationApi
                     $decoded = @json_decode( $value, true );
                     $params[$name] = $decoded !== null ? $decoded : $value;
                 }
+                unset( $params['_exp_fields'] ); // the copy of the display settings is not a parameter
+                if ( expLayoutsUIDisplaySettings::isAvailable() )
+                    expLayoutsExtraFields::exportBlock( $block ); // reads the settings an older server wrote for the items
             }
 
             $queryType = isset( $params['query_type'] ) && trim( $params['query_type'] ) !== '' ? trim( $params['query_type'] ) : 'manual';
 
             if ( $queryType === 'manual' )
             {
+                // hidden items too: the editor marks them
                 $rawItems = expLayoutsCollectionItem::fetchByCollection( $collectionId, true );
+                if ( expLayoutsUIDisplaySettings::isAvailable() )
+                    $rawItems = expLayoutsExtraFields::withCopies( $collectionId, $rawItems );
                 $wrappers = array();
                 foreach ( $rawItems as $item )
                 {
@@ -3396,7 +3474,7 @@ class expLayoutsUIApplicationApi
 
                     $node = eZContentObjectTreeNode::fetch( $valueId );
                     if ( $node )
-                        $wrappers[] = array( 'node' => $node, 'item_id' => (int)$item->attribute( 'id' ) );
+                        $wrappers[] = array( 'node' => $node, 'item_id' => (int)$item->attribute( 'id' ) ) + self::itemDisplay( $item );
                 }
 
                 $total = count( $wrappers );
@@ -3446,9 +3524,11 @@ class expLayoutsUIApplicationApi
     protected static function resolveCollectionNode( $node, $collection = null, $isDynamic = false, $position = 0 )
     {
         $collectionItemId = 0;
+        $display = array( 'visible' => true, 'visibility' => 'visible', 'item_view_type' => '' );
 
         if ( is_array( $node ) && isset( $node['node'] ) )
         {
+            $display = array_intersect_key( $node, $display ) + $display;
             $collectionItemId = isset( $node['item_id'] ) ? (int)$node['item_id'] : 0;
             $node = $node['node'];
         }
@@ -3483,7 +3563,9 @@ class expLayoutsUIApplicationApi
             'position' => (int)$position,
             'name' => $name,
             'is_dynamic' => $isDynamic,
-            'visible' => true,
+            'visible' => $display['visible'],
+            'visibility' => $display['visibility'],
+            'item_view_type' => $display['item_view_type'],
             'cms_visible' => $cmsVisible,
             'can_remove_item' => !$isDynamic,
             'cms_url' => $cmsUrl,
@@ -4030,7 +4112,7 @@ class expLayoutsUIApplicationApi
             'type' => $layoutType,
             'layout_type' => $layoutType,
             'group' => expLayoutsLayoutType::getGroup( $layoutType ),
-            'description' => '',
+            'description' => expLayoutsUIDisplaySettings::isAvailable() ? expLayoutsExtraFields::description( $layout ) : '',
             'status' => $status,
             'published' => $status === 2,
             'shared' => (int)$layout->attribute( 'shared' ) === 1,
@@ -4121,6 +4203,13 @@ class expLayoutsUIApplicationApi
                 $blockData = self::objectToArray( $block );
                 $blockId = (int)$block->attribute( 'id' );
                 $blockData['parameters'] = self::listToArrays( expLayoutsBlockParameter::fetchByBlock( $blockId ) );
+                // the settings that are not the default, not the raw columns and not their copy among the parameters
+                $extra = expLayoutsUIDisplaySettings::isAvailable();
+                $blockData = array_diff_key( $blockData, array( 'config' => 1, 'always_available' => 1, 'translatable' => 1 ) )
+                    + ( $extra ? expLayoutsExtraFields::exportBlock( $block ) : array() );
+                $blockData['parameters'] = array_values( array_filter( $blockData['parameters'], function ( $parameter ) {
+                    return !isset( $parameter['name'] ) || $parameter['name'] !== '_exp_fields';
+                } ) );
                 if ( $withTranslations )
                 {
                     $translations = expLayoutsTranslationTransfer::exportBlock( $blockId );
@@ -4131,7 +4220,11 @@ class expLayoutsUIApplicationApi
                 if ( $collection instanceof expLayoutsCollection )
                 {
                     $collectionData = self::objectToArray( $collection );
-                    $collectionData['items'] = self::listToArrays( expLayoutsCollectionItem::fetchByCollection( $collection->attribute( 'id' ) ) );
+                    $collectionData['items'] = array();
+                    $items = expLayoutsCollectionItem::fetchByCollection( $collection->attribute( 'id' ) );
+                    foreach ( $extra ? expLayoutsExtraFields::withCopies( $collection->attribute( 'id' ), $items ) : $items as $item )
+                        $collectionData['items'][] = array_diff_key( self::objectToArray( $item ), array( 'view_type' => 1, 'config' => 1 ) )
+                            + ( $extra ? expLayoutsExtraFields::exportItem( $item ) : array() );
                     $blockData['collection'] = $collectionData;
                 }
                 $zoneData['blocks'][] = $blockData;
@@ -4313,6 +4406,9 @@ class expLayoutsUIApplicationApi
         // the main language the file names; a file without one leaves the site's
         if ( class_exists( 'expLayoutsTranslationTransfer' ) )
             expLayoutsTranslationTransfer::applyMainLanguage( $layout, $data, $unknownLanguages );
+        $extra = expLayoutsUIDisplaySettings::isAvailable();
+        if ( $extra )
+            expLayoutsExtraFields::setDescription( $layout, isset( $data['description'] ) && is_scalar( $data['description'] ) ? $data['description'] : '' );
         $layout->store();
         $layoutId = (int)$layout->attribute( 'id' );
 
@@ -4340,6 +4436,8 @@ class expLayoutsUIApplicationApi
 
             foreach ( isset( $zoneData['blocks'] ) && is_array( $zoneData['blocks'] ) ? $zoneData['blocks'] : array() as $blockData )
             {
+                if ( class_exists( 'expLayoutsExtraFields' ) )
+                    $blockData = expLayoutsExtraFields::importData( $blockData );
                 $definitionIdentifier = $blockData['definition_identifier'];
                 $name = isset( $blockData['name'] ) && is_scalar( $blockData['name'] ) ? (string)$blockData['name'] : '';
                 $block = expLayoutsBlock::create( $zoneId, $layoutId, $definitionIdentifier, $name );
@@ -4353,6 +4451,8 @@ class expLayoutsUIApplicationApi
                     if ( in_array( $blockData['view_type'], $viewTypes, true ) )
                         $block->setAttribute( 'view_type', $blockData['view_type'] );
                 }
+                if ( $extra )
+                    expLayoutsExtraFields::importBlock( $block, $blockData );
                 $block->store();
                 $blockId = (int)$block->attribute( 'id' );
 
@@ -4385,9 +4485,13 @@ class expLayoutsUIApplicationApi
                         $item = expLayoutsCollectionItem::create( $collectionId, $valueId, $valueType, $itemType );
                         if ( isset( $itemData['position'] ) )
                             $item->setAttribute( 'position', (int)$itemData['position'] );
+                        if ( $extra )
+                            expLayoutsExtraFields::importItem( $item, $itemData );
                         $item->store();
                     }
                 }
+                if ( $extra )
+                    expLayoutsExtraFields::writeCopy( $block, true );
             }
         }
 
@@ -4556,6 +4660,20 @@ class expLayoutsUIApplicationApi
         if ( $method === 'GET' )
             return self::response( self::resolveCollectionItem( $item, $collection ) );
 
+        // the dialog of an item: its view type and its visibility
+        if ( $method === 'POST' && $action === 'display' )
+        {
+            $data = self::requestData();
+            if ( !$block instanceof expLayoutsBlock || !expLayoutsUIDisplaySettings::isAvailable() )
+                return self::response( array( 'error' => 'These settings are not available.' ), 409 );
+            $error = expLayoutsUIDisplaySettings::saveItem( $item, isset( $data['settings'] ) && is_array( $data['settings'] ) ? $data['settings'] : array(),
+                self::blockItemViewTypes( (string)$block->attribute( 'definition_identifier' ) ) );
+            if ( $error !== '' )
+                return self::response( array( 'error' => $error ), 422 );
+            return self::response( self::resolveCollectionItem( $item, $collection ) );
+        }
+
+        self::beforeItemsChange( $collectionId );
         if ( $method === 'PUT' )
         {
             $data = self::requestData();
@@ -4568,6 +4686,7 @@ class expLayoutsUIApplicationApi
             $item->store();
             if ( isset( $data['position'] ) )
                 self::placeCollectionItem( $collection, $item, (int)$data['position'] );
+            self::afterItemsChange( $collectionId );
             return self::response( self::resolveCollectionItem( $item, $collection ) );
         }
 
@@ -4579,6 +4698,7 @@ class expLayoutsUIApplicationApi
                 $data = self::requestData();
                 if ( isset( $data['position'] ) )
                     self::placeCollectionItem( $collection, $item, (int)$data['position'] );
+                self::afterItemsChange( $collectionId );
                 return self::response( self::resolveCollectionItem( $item, $collection ) );
             }
         }
@@ -4586,6 +4706,7 @@ class expLayoutsUIApplicationApi
         if ( $method === 'DELETE' )
         {
             $item->remove();
+            self::afterItemsChange( $collectionId );
             return self::response( self::collectionResult( $collection, $block ) );
         }
 
@@ -4610,6 +4731,7 @@ class expLayoutsUIApplicationApi
 
             if ( $method === 'GET' )
                 return self::response( self::objectToArray( $item ) );
+            self::beforeItemsChange( $collectionId );
             if ( $method === 'PUT' )
             {
                 $data = self::requestData();
@@ -4625,12 +4747,14 @@ class expLayoutsUIApplicationApi
                     : null;
                 if ( $collection instanceof expLayoutsCollection )
                     self::placeCollectionItem( $collection, $item, (int)$data['position'] );
+                self::afterItemsChange( $collectionId );
                 return self::response( self::objectToArray( $item ) );
             }
             if ( $method === 'DELETE' )
             {
                 $db = eZDB::instance();
                 $db->query( 'DELETE FROM explayouts_collection_item WHERE id = ' . $itemId );
+                self::afterItemsChange( $collectionId );
                 return self::response( array( 'deleted' => $itemId ) );
             }
             return self::response( array( 'error' => 'Unsupported method.' ), 405 );
@@ -4650,6 +4774,7 @@ class expLayoutsUIApplicationApi
 
             $db = eZDB::instance();
             $db->query( 'DELETE FROM explayouts_collection_item WHERE collection_id = ' . (int)$collectionId );
+            self::afterItemsChange( $collectionId );
 
             $block = expLayoutsBlock::fetch( (int)$collection->attribute( 'block_id' ) );
             if ( !$block )
@@ -4665,6 +4790,7 @@ class expLayoutsUIApplicationApi
             $itemType = isset( $data['item_type'] ) ? $data['item_type'] : 'manual';
             if ( $valueId <= 0 )
                 return self::response( array( 'error' => 'Missing value_id.' ), 400 );
+            self::beforeItemsChange( $collectionId );
             $item = expLayoutsCollectionItem::create( $collectionId, $valueId, $valueType, $itemType );
             $item->store();
             $collection = isset( $data['position'] )
@@ -4672,6 +4798,7 @@ class expLayoutsUIApplicationApi
                 : null;
             if ( $collection instanceof expLayoutsCollection )
                 self::placeCollectionItem( $collection, $item, (int)$data['position'] );
+            self::afterItemsChange( $collectionId );
             return self::response( self::objectToArray( $item ), 201 );
         }
 

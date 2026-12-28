@@ -354,7 +354,8 @@
         "Interface texts through nglT()/nglTh(), translated from window.explayoutsSpaI18n (d4a02cf)",
         "The palette's and the left toolbar's icon buttons have accessible names, type=button and aria-hidden icons; the palette's list is a named, focusable region (3df5f1e)",
         "The dropdown toggles say they are closed (aria-expanded=false) until opened; they said true.",
-        "\"+ Add items\" is a <button type=\"button\"> instead of a <div>: it takes the focus, Enter and Space open the content browser, and the focus can go back to it."
+        "\"+ Add items\" is a <button type=\"button\"> instead of a <div>: it takes the focus, Enter and Space open the content browser, and the focus can go back to it.",
+        "The menu entry of an item for its view type is named \"View type and visibility\": the dialog has both."
       ]
     },
     {
@@ -411,7 +412,8 @@
       "original_sha256": "35d0eb70e7fd519e18e7a76267efd1f4f3b569b20c1701f0cd6a45820a620abf",
       "changes": [
         "Interface texts through nglT()/nglTh(), translated from window.explayoutsSpaI18n (d4a02cf)",
-        "Runs on the page's jQuery 4 and jQuery UI 1.14 (ezjscore) instead of the jQuery 2.2.4 and jQuery UI 1.10.4 built in; explayouts names for page tags and globals (8273a03)"
+        "Runs on the page's jQuery 4 and jQuery UI 1.14 (ezjscore) instead of the jQuery 2.2.4 and jQuery UI 1.10.4 built in; explayouts names for page tags and globals (8273a03)",
+        "Saving the dialog of an item draws its block again: the item can be hidden or have another view type."
       ]
     },
     {
@@ -479,7 +481,8 @@
       "changes": [
         "Page title suffix and the HTTP method of create_new_draft (d3d3488)",
         "Interface texts through nglT()/nglTh(), translated from window.explayoutsSpaI18n (d4a02cf)",
-        "Moment.js is no longer required (the header did not use it)."
+        "Moment.js is no longer required (the header did not use it).",
+        "After the name dialog is saved the header takes name and description from the answer; it fetched the layout again, which is the published row, without the blocks of the draft being edited."
       ]
     },
     {

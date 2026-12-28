@@ -202,6 +202,8 @@ Collection and collection item management for blocks with collections (backed by
 - `/app/api/transfer/...` — import/export of layouts and rules (works with `expLayoutsImporter` / `expLayoutsExporter`). `GET /app/api/transfer/export/<id>` needs `read`; `POST /app/api/transfer/import` needs `edit`, and any other method is answered with `405` (`reason` `method_not_allowed`, an `Allow: POST` header) before the payload is read.
 - `/app/api/forms/...` and `/app/api/parameters/...` — form/parameter metadata for the block edit UI.
 - `GET /app/api/layouts/<layout_id>/versions` — the versions a publish replaced, newest first: `versions` (`version`, `name`, `published`, `archived`), `enabled` (whether publishing keeps them), `keep`, `has_draft`, `can_restore` and `preview`, the address of a version's preview without its number. `POST /app/api/layouts/<layout_id>/versions/<version>/restore` makes a version the draft in place of the draft there is and answers `draft_id` and `unlinked_zones` (zones whose shared layout is gone); 404 when the version does not exist, 409 when it cannot be restored. Both need an explayouts with the layout history.
+- `POST /app/api/<locale>/blocks/<id>` also takes `settings`: `visibility` (`visible`, `hidden`, `scheduled`), `visible_from` and `visible_to` (`YYYY-MM-DDTHH:MM` in the server's time zone, empty for open), `cache` (`default`, `lifetime`, `off` for the whole page) with `lifetime` in seconds, `always_available` and `translatable` (`1`, `0`). What is not sent stays. `422` with `error` when a value is wrong. `POST /app/api/collections/items/<id>/display` takes `settings` with `view_type` and the visibility of one item. Both need explayouts 1.6 with its database update.
+- `POST /app/api/layouts/<id>` with `name` and `description` changes the draft of a layout.
 - `GET /app/api/versions/<layout_id>` — the draft and published versions of a layout (status, id, created, modified).
 - `GET|POST /app/api/share/<layout_id>` — list or create share tokens for a layout; both need `edit`, since a token opens the layout to whoever holds it. Tokens are stored in the `explayouts_share` table, which the first `POST` creates when it is missing; a `GET` without the table answers `[]` and creates nothing.
 
@@ -212,6 +214,9 @@ The block edit sidebar loads HTML fragments (not JSON), served by `app.php`:
 ```
 GET /explayouts_ui_api/app/<locale>/blocks/<id>/edit   -> form_block_edit.tpl (wrapper, data-form URL)
 GET /explayouts_ui_api/app/<locale>/blocks/<id>/form   -> form_block_fields.tpl (the <form>)
+GET /explayouts_ui_api/app/<locale>/blocks/<id>/form/edit/display   -> form_block_display.tpl (visibility, page cache, languages)
+GET /explayouts_ui_api/app/collections/item/<id>/form/edit/view_type -> form_item_display.tpl (dialog)
+GET /explayouts_ui_api/app/layouts/<id>/form/edit                    -> form_layout_edit.tpl (dialog)
 ```
 
 The form includes the `ezxform_token` hidden input and submits to `POST /explayouts_ui_api/app/api/<locale>/blocks/<id>`, which returns the updated block as JSON. A layout preview is available at `/explayouts_ui_api/app/preview/<layout_id>`.

@@ -278,6 +278,7 @@ html[data-a4-theme="dark"] {
 
 #aside-tabs .row-input input[type="text"],
 #aside-tabs .row-input input[type="number"],
+#aside-tabs .row-input input[type="datetime-local"],
 #aside-tabs .row-input input[type="url"],
 #aside-tabs .row-input input[type="email"],
 #aside-tabs .row-input textarea,
@@ -742,3 +743,8 @@ html[data-a4-theme="dark"] {
     .exp-hist-open { margin-right: 0.25rem; }
     .exp-hist-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
+
+/* Display settings of a block: the mark of a hidden or scheduled block, and the consequence of "do not cache" */
+.exp-display-badge { flex: none; margin: 0 0.5rem; padding: 0.1rem 0.45rem; border: 1px solid currentColor; border-radius: 0.25rem; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
+#aside-tabs .display-form .input-note { margin-top: 0; font-size: 0.8125rem; font-style: normal; }
+#aside-tabs .display-form .display-warning { padding: 0.5rem 0.65rem; border: 1px solid var(--exled-on-dark-muted); border-radius: 0.25rem; color: var(--exled-white); }
