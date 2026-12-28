@@ -10,6 +10,15 @@
   (needs `explayouts_ui_api/edit` and, under a `Language` limitation, the layout's main language).
   `has_archived_state` of a layout says whether it has versions. `tests/js/history-editor.test.mjs`.
 
+- **Visibility, page cache and languages of a block, view type and visibility of an item.** With explayouts 1.6 and its
+  database update, the Design tab has a panel "Visibility, cache, languages", and the menu of an item in a manual
+  collection opens a dialog for its view type and visibility. The choice that keeps the whole page out of the cache
+  says so beside it. A block that is hidden or scheduled says so in its header on the canvas. In the API:
+  `settings[...]` with the save of a block (422 names what is wrong) and `POST collections/items/<id>/display`;
+  exports and imports carry the settings.
+- **Name and description of a layout** open in a dialog from the editor's header; `POST layouts/<id>` with `name` and
+  `description` changes the draft. The address of the dialog did not exist before. `tests/DisplaySettingsTest.php`.
+
 ## 1.3.48 (2026-12-21)
 
 ### Updated

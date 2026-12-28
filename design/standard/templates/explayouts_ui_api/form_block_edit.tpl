@@ -79,6 +79,14 @@
 
     <div class="tab-pane{if $content_first|not} active{/if}" id="tab-design-tab" role="tabpanel" aria-labelledby="tab-design">
         <div data-form="{$form_url}"></div>
+        {if and( is_set( $display_form_url ), $display_form_url )}
+        <div class="sidebar-panel">
+            <a class="toggle-link collapsed" role="button" data-toggle="collapse" href="#collapseDisplay" aria-expanded="false" aria-controls="collapseDisplay">{'Visibility, cache, languages'|i18n( 'design/standard/explayouts_ui_api/form_block_edit' )}</a>
+            <div class="collapse" id="collapseDisplay">
+                <div data-form="{$display_form_url}"></div>
+            </div>
+        </div>
+        {/if}
     </div>
 </div>
 {undef $content_first}

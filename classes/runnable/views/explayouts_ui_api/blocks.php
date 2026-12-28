@@ -18,6 +18,8 @@ function expModuleViewExplayoutsUiApiBlocksBlockToArray( $block )
         $params[(string)$param->attribute( 'name' )] = (string)$param->attribute( 'value' );
     }
 
+    unset( $params['_exp_fields'] ); // the copy of the display settings is not a parameter
+
     return array(
         'id' => (int)$block->attribute( 'id' ),
         'zone_id' => (int)$block->attribute( 'zone_id' ),

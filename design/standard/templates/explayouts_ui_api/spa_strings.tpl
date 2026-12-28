@@ -28,7 +28,7 @@
     "Hidden in CMS", "Hidden in CMS"|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Edit in CMS", "Edit in CMS"|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Set position", "Set position"|i18n( 'design/standard/explayouts_ui_api/spa' ),
-    "Override item view type", "Override item view type"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "View type and visibility", "View type and visibility"|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Remove", "Remove"|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Save", "Save"|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Cancel", "Cancel"|i18n( 'design/standard/explayouts_ui_api/spa' ),

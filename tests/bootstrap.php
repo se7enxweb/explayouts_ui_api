@@ -138,8 +138,10 @@ foreach ( array( 'expLayoutsLayout', 'expLayoutsZone', 'expLayoutsLayoutType', '
                  'expLayoutsBlockParameter', 'expLayoutsCollectionItem', 'expLayoutsRule',
                  'expLayoutsRuleTarget', 'expLayoutsRuleCondition' ) as $standIn )
 {
+    // the tables are those without the columns of the display settings, which DisplaySettingsTest gives them
     if ( !class_exists( $standIn, false ) )
-        eval( 'class ' . $standIn . ' { use expLayoutsTestStandIn; }' );
+        eval( 'class ' . $standIn . ' { use expLayoutsTestStandIn; '
+            . ( $standIn === 'expLayoutsBlock' ? 'public static $extraColumns = false; public static function hasExtraColumns() { return self::$extraColumns; } ' : '' ) . '}' );
 }
 
 /** eZDB: the tables relationList() reports, and every statement the API sends (BEGIN, COMMIT, ROLLBACK for a transaction). */
@@ -172,4 +174,5 @@ if ( !class_exists( 'expLayoutsLanguageAccess', false ) )
     require_once dirname( __DIR__, 2 ) . '/explayouts/classes/explayoutslanguageaccess.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuiapplicationapi.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuieditoraddons.php';
+require_once dirname( __DIR__ ) . '/classes/explayoutsuidisplaysettings.php';
 require_once dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/app.php';

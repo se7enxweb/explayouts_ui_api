@@ -196,6 +196,8 @@ class App extends \Exponential\Runnable\ModuleView
 
             $tpl->setVariable( 'form_url', $expLayoutsUrl( "/explayouts_ui_api/app/$locale/blocks/$blockId/form" ) );
             $tpl->setVariable( 'content_form_url', $expLayoutsUrl( "/explayouts_ui_api/app/$locale/blocks/$blockId/form/edit/content" ) );
+            $tpl->setVariable( 'display_form_url', $block && \expLayoutsUIDisplaySettings::isAvailable()
+                ? $expLayoutsUrl( "/explayouts_ui_api/app/$locale/blocks/$blockId/form/edit/display" ) : '' );
             $tpl->setVariable( 'block_id', $blockId );
             // the Content tab opens first when it has parameters of the block (as the reference's content form)
             $tpl->setVariable( 'has_content_parameters', $block && count( \expLayoutsUIApplicationApi::blockFormParameters( $block, 'content' )['parameters'] ) > 0 );
@@ -234,6 +236,58 @@ class App extends \Exponential\Runnable\ModuleView
             $Result['pagelayout'] = false;
             $Result['content'] = $tpl->fetch( 'design:explayouts_ui_api/form_block_content.tpl' );
             return $this->viewResult( isset( $Result ) ? $Result : null,  $Result );
+        }
+
+        // visibility, page cache and languages of a block, below its Design form
+        if ( preg_match( '#^([a-zA-Z_]+)/blocks/(\d+)/form/edit/display$#', $apiPath, $m ) )
+        {
+            $block = \expLayoutsBlock::fetch( (int)$m[2] );
+            $Result = array( 'pagelayout' => false, 'content' => 'Block not found.' );
+            if ( $block && \expLayoutsUIDisplaySettings::isAvailable() )
+            {
+                $tpl->setVariable( 'action_url', $expLayoutsUrl( '/explayouts_ui_api/app/api/' . $m[1] . '/blocks/' . (int)$m[2] ) );
+                $tpl->setVariable( 'ezxform_token', \ezxFormToken::getToken() );
+                $tpl->setVariable( 'settings', \expLayoutsUIDisplaySettings::blockForm( $block ) );
+                $Result['content'] = $tpl->fetch( 'design:explayouts_ui_api/form_block_display.tpl' );
+            }
+            return $this->viewResult( $Result, $Result );
+        }
+
+        // view type and visibility of one collection item, a dialog
+        if ( preg_match( '#^collections/item/(\d+)/form/edit/view_type$#', $apiPath, $m )
+             || preg_match( '#^[a-zA-Z_]+/collections/item/(\d+)/form/edit/view_type$#', $apiPath, $m ) )
+        {
+            $item = \expLayoutsCollectionItem::fetch( (int)$m[1] );
+            $Result = array( 'pagelayout' => false, 'content' => 'Collection item not found.' );
+            if ( $item instanceof \expLayoutsCollectionItem )
+            {
+                $collection = \expLayoutsCollection::fetch( (int)$item->attribute( 'collection_id' ) );
+                $block = $collection ? \expLayoutsBlock::fetch( (int)$collection->attribute( 'block_id' ) ) : null;
+                $tpl->setVariable( 'action_url', $expLayoutsUrl( '/explayouts_ui_api/app/api/collections/items/' . (int)$m[1] . '/display' ) );
+                $tpl->setVariable( 'ezxform_token', \ezxFormToken::getToken() );
+                $tpl->setVariable( 'settings', \expLayoutsUIDisplaySettings::isAvailable() ? \expLayoutsUIDisplaySettings::itemForm( $item ) : false );
+                $tpl->setVariable( 'view_types', $block ? \expLayoutsUIApplicationApi::blockItemViewTypes( (string)$block->attribute( 'definition_identifier' ) ) : array() );
+                $Result['content'] = $tpl->fetch( 'design:explayouts_ui_api/form_item_display.tpl' );
+            }
+            return $this->viewResult( $Result, $Result );
+        }
+
+        // name and description of a layout, a dialog
+        if ( preg_match( '#^layouts/(\d+)/form/edit$#', $apiPath, $m ) )
+        {
+            $layout = \expLayoutsLayout::fetch( (int)$m[1] );
+            $Result = array( 'pagelayout' => false, 'content' => 'Layout not found.' );
+            if ( $layout instanceof \expLayoutsLayout )
+            {
+                $hasDescription = \expLayoutsUIDisplaySettings::isAvailable();
+                $tpl->setVariable( 'action_url', $expLayoutsUrl( '/explayouts_ui_api/app/api/layouts/' . (int)$m[1] ) );
+                $tpl->setVariable( 'ezxform_token', \ezxFormToken::getToken() );
+                $tpl->setVariable( 'layout_name', (string)$layout->attribute( 'name' ) );
+                $tpl->setVariable( 'has_description', $hasDescription );
+                $tpl->setVariable( 'layout_description', $hasDescription ? \expLayoutsExtraFields::description( $layout ) : '' );
+                $Result['content'] = $tpl->fetch( 'design:explayouts_ui_api/form_layout_edit.tpl' );
+            }
+            return $this->viewResult( $Result, $Result );
         }
 
         if ( preg_match( '#^([a-zA-Z_]+)/blocks/(\d+)/form$#', $apiPath, $m ) )

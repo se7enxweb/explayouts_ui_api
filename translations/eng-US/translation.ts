@@ -137,6 +137,10 @@
         <source>Block settings</source>
         <translation>Block settings</translation>
     </message>
+    <message>
+        <source>Visibility, cache, languages</source>
+        <translation>Visibility, cache, languages</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/form_block_fields</name>
@@ -1044,6 +1048,10 @@
     <message>
         <source>Restore</source>
         <translation>Restore</translation>
+    </message>
+    <message>
+        <source>View type and visibility</source>
+        <translation>View type and visibility</translation>
     </message>
 </context>
 <context>
@@ -2050,6 +2058,113 @@
     <message>
         <source>TMV events</source>
         <translation>TMV events</translation>
+    </message>
+</context>
+<context>
+    <name>design/standard/explayouts_ui_api/form_display</name>
+    <message>
+        <source>Visibility</source>
+        <translation>Visibility</translation>
+    </message>
+    <message>
+        <source>Shown</source>
+        <translation>Shown</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <translation>Hidden</translation>
+    </message>
+    <message>
+        <source>Between two times</source>
+        <translation>Between two times</translation>
+    </message>
+    <message>
+        <source>Shown from</source>
+        <translation>Shown from</translation>
+    </message>
+    <message>
+        <source>Shown until</source>
+        <translation>Shown until</translation>
+    </message>
+    <message>
+        <source>Empty means open. Time zone: %zone</source>
+        <translation>Empty means open. Time zone: %zone</translation>
+    </message>
+    <message>
+        <source>Page cache</source>
+        <translation>Page cache</translation>
+    </message>
+    <message>
+        <source>As the site</source>
+        <translation>As the site</translation>
+    </message>
+    <message>
+        <source>Limit the time</source>
+        <translation>Limit the time</translation>
+    </message>
+    <message>
+        <source>Do not cache the whole page</source>
+        <translation>Do not cache the whole page</translation>
+    </message>
+    <message>
+        <source>This counts for every page that shows this block, not for the block alone: pages are cached as a whole.</source>
+        <translation>This counts for every page that shows this block, not for the block alone: pages are cached as a whole.</translation>
+    </message>
+    <message>
+        <source>Longest time in seconds</source>
+        <translation>Longest time in seconds</translation>
+    </message>
+    <message>
+        <source>At least %seconds seconds; a smaller number is raised to it.</source>
+        <translation>At least %seconds seconds; a smaller number is raised to it.</translation>
+    </message>
+    <message>
+        <source>Careful: every page that shows this block is then built anew for every visitor. These pages get slower and the server has more to do. Choose this only when the block has to be up to date to the second.</source>
+        <translation>Careful: every page that shows this block is then built anew for every visitor. These pages get slower and the server has more to do. Choose this only when the block has to be up to date to the second.</translation>
+    </message>
+    <message>
+        <source>Translations of this block</source>
+        <translation>Translations of this block</translation>
+    </message>
+    <message>
+        <source>Show them</source>
+        <translation>Show them</translation>
+    </message>
+    <message>
+        <source>Show the text of the main language everywhere</source>
+        <translation>Show the text of the main language everywhere</translation>
+    </message>
+    <message>
+        <source>Languages without a translation</source>
+        <translation>Languages without a translation</translation>
+    </message>
+    <message>
+        <source>Hide the block</source>
+        <translation>Hide the block</translation>
+    </message>
+    <message>
+        <source>Item view type</source>
+        <translation>Item view type</translation>
+    </message>
+    <message>
+        <source>As the block</source>
+        <translation>As the block</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Save</translation>
+    </message>
+    <message>
+        <source>The database of the layouts has no place for these settings yet: its update has not run.</source>
+        <translation>The database of the layouts has no place for these settings yet: its update has not run.</translation>
+    </message>
+    <message>
+        <source>Scheduled, shown now</source>
+        <translation>Scheduled, shown now</translation>
+    </message>
+    <message>
+        <source>Scheduled, not shown now</source>
+        <translation>Scheduled, not shown now</translation>
     </message>
 </context>
 </TS>
