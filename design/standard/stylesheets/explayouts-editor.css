@@ -403,7 +403,14 @@ html[data-a4-theme="dark"] {
 /* Toggle links / headings */
 #aside-tabs .toggle-link {
     font-size: 12px;
-    display: block;
+    /* a long text wraps beside its arrow */
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2px 4px;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
     margin: 0 0 16px;
     text-transform: uppercase;
     color: var(--exled-white);
@@ -414,7 +421,8 @@ html[data-a4-theme="dark"] {
     font-family: 'Material Icons';
     display: inline-block;
     vertical-align: middle;
-    float: right;
+    flex: none;
+    float: none;
     transform: rotate(-90deg);
     font-size: 20px;
 }
@@ -748,3 +756,6 @@ html[data-a4-theme="dark"] {
 .exp-display-badge { flex: none; margin: 0 0.5rem; padding: 0.1rem 0.45rem; border: 1px solid currentColor; border-radius: 0.25rem; font-size: 0.75rem; line-height: 1.2; white-space: nowrap; }
 #aside-tabs .display-form .input-note { margin-top: 0; font-size: 0.8125rem; font-style: normal; }
 #aside-tabs .display-form .display-warning { padding: 0.5rem 0.65rem; border: 1px solid var(--exled-on-dark-muted); border-radius: 0.25rem; color: var(--exled-white); }
+
+/* The menu of a collection item: a long entry wraps inside it */
+#aside-tabs .collection-item .dropdown-menu > li > a { white-space: normal; overflow-wrap: anywhere; }
