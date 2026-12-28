@@ -138,6 +138,8 @@ class expLayoutsUIApplicationApi
                     return self::handleBlocks( $parts, $layoutsIndex );
                 if ( $subResource === 'zones' )
                     return self::handleZones( $parts, $layoutsIndex );
+                if ( $subResource === 'versions' )
+                    return self::handleHistory( (int)$layoutSegment, array_slice( $parts, $layoutsIndex + 3 ) );
 
                 return self::handleLayouts( $parts, $layoutsIndex );
             }
@@ -4033,7 +4035,7 @@ class expLayoutsUIApplicationApi
             'published' => $status === 2,
             'shared' => (int)$layout->attribute( 'shared' ) === 1,
             'has_published_state' => $hasPublishedState,
-            'has_archived_state' => false,
+            'has_archived_state' => class_exists( 'expLayoutsHistory' ) && expLayoutsHistory::versions( $layout ) !== array(),
             'created' => (int)$layout->attribute( 'created' ),
             'modified' => (int)$layout->attribute( 'modified' ),
             'zones' => $zonesWithAllowed,
@@ -4747,6 +4749,69 @@ class expLayoutsUIApplicationApi
             $versions[] = array( 'status' => 'draft', 'id' => (int)$draft->attribute( 'id' ), 'created' => (int)$draft->attribute( 'created' ), 'modified' => (int)$draft->attribute( 'modified' ) );
 
         return self::response( $versions );
+    }
+
+    /**
+     * The replaced versions of a layout (expLayoutsHistory of explayouts 1.6).
+     *
+     * GET layouts/<id>/versions answers enabled, keep, has_draft, can_restore, preview (the address of a version's
+     * preview without its number) and versions, newest first (version, name, published, archived).
+     * POST layouts/<id>/versions/<version>/restore makes the version the draft, in place of the draft there is, and
+     * answers draft_id and unlinked_zones (zones whose shared layout is gone).
+     */
+    protected static function handleHistory( $layoutId, array $parts )
+    {
+        $layout = $layoutId > 0 ? expLayoutsLayout::fetch( $layoutId ) : null;
+        if ( !$layout instanceof expLayoutsLayout )
+            return self::response( array( 'error' => 'Layout not found.' ), 404 );
+        $supported = class_exists( 'expLayoutsHistory' );
+
+        if ( isset( $parts[0] ) && $parts[0] !== '' )
+        {
+            if ( !isset( $parts[1] ) || $parts[1] !== 'restore' )
+                return self::response( array( 'error' => 'Unknown resource.' ), 404 );
+            $refusal = self::checkChangeRequest( array( 'POST' ) );
+            if ( $refusal !== null )
+                return $refusal;
+            $version = $supported ? expLayoutsHistory::version( $layout, (int)$parts[0] ) : null;
+            if ( !$version )
+                return self::refusal( 404, 'version_not_found', ezpI18n::tr( 'design/standard/explayouts_ui_api/app', 'This version does not exist any more.' ), 'POST' );
+            try
+            {
+                $draft = expLayoutsHistory::restore( $version, $unlinked );
+            }
+            catch ( RuntimeException $e )
+            {
+                return self::refusal( 409, 'version_not_restored', $e->getMessage(), 'POST' );
+            }
+            return self::response( array( 'draft_id' => (int)$draft->attribute( 'id' ), 'unlinked_zones' => $unlinked ) );
+        }
+
+        $identifier = $layout->attribute( 'identifier' );
+        $versions = array();
+        foreach ( $supported ? expLayoutsHistory::versions( $layout ) : array() as $version )
+            $versions[] = array(
+                'version' => (int)$version->attribute( 'version' ),
+                'name' => (string)$version->attribute( 'name' ),
+                'published' => (int)$version->attribute( 'published' ),
+                'archived' => (int)$version->attribute( 'archived' ),
+            );
+        $preview = '';
+        if ( $supported )
+        {
+            $preview = expLayoutsHistory::previewUrl( $layout );
+            eZURI::transformURI( $preview, false, 'relative' );
+            $preview = rtrim( $preview, '/' ) . '/';
+        }
+        return self::response( array(
+            'enabled' => $supported && expLayoutsHistory::isEnabled(),
+            'keep' => $supported ? expLayoutsHistory::keepVersions() : 0,
+            'has_draft' => expLayoutsLayout::fetchByIdentifier( $identifier, 1 ) instanceof expLayoutsLayout,
+            'can_restore' => expLayoutsLayout::fetchByIdentifier( $identifier, 2 ) instanceof expLayoutsLayout && self::hasEditAccess()
+                && expLayoutsLanguageAccess::canEditLayout( 'explayouts_ui_api', $layout ),
+            'preview' => $preview,
+            'versions' => $versions,
+        ) );
     }
 
     protected static function handleShare( $parts )

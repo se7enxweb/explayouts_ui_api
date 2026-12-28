@@ -63,6 +63,10 @@
         <source>Embedded content</source>
         <translation>Eingebetteter Inhalt</translation>
     </message>
+    <message>
+        <source>This version does not exist any more.</source>
+        <translation>Diese Version gibt es nicht mehr.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/form_block_content</name>
@@ -1088,6 +1092,54 @@
     <message>
         <source>Confirmed.</source>
         <translation>Bestätigt.</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>Verlauf</translation>
+    </message>
+    <message>
+        <source>Publishing keeps the version it replaces. The newest %count are kept.</source>
+        <translation>Beim Veröffentlichen bleibt die ersetzte Version erhalten. Die neuesten %count werden aufbewahrt.</translation>
+    </message>
+    <message>
+        <source>There are no old versions yet.</source>
+        <translation>Es gibt noch keine alten Versionen.</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>Ansehen</translation>
+    </message>
+    <message>
+        <source>Restore as draft</source>
+        <translation>Als Entwurf wiederherstellen</translation>
+    </message>
+    <message>
+        <source>Replace the current draft with version %version? The changes of the draft are lost.</source>
+        <translation>Den aktuellen Entwurf durch Version %version ersetzen? Die Änderungen des Entwurfs gehen verloren.</translation>
+    </message>
+    <message>
+        <source>Make version %version the draft of this layout?</source>
+        <translation>Version %version zum Entwurf dieses Layouts machen?</translation>
+    </message>
+    <message>
+        <source>The shared layout these zones were linked to is gone, so they are empty: %zones</source>
+        <translation>Das geteilte Layout, mit dem diese Zonen verknüpft waren, gibt es nicht mehr. Sie sind deshalb leer: %zones</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Schließen</translation>
+    </message>
+    <message>
+        <source>Version %version</source>
+        <translation>Version %version</translation>
+    </message>
+    <message>
+        <source>Published %published, replaced %replaced</source>
+        <translation>Veröffentlicht %published, ersetzt %replaced</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Wiederherstellen</translation>
     </message>
 </context>
 <context>

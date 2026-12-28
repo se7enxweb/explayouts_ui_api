@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **History in the layout editor.** With an explayouts that keeps the versions a publish replaces, a button in the
+  editor's header lists them, each with a link to look at it and "Restore as draft", which asks first and then opens
+  the restored draft. In the API: `GET layouts/<id>/versions` and `POST layouts/<id>/versions/<version>/restore`
+  (needs `explayouts_ui_api/edit` and, under a `Language` limitation, the layout's main language).
+  `has_archived_state` of a layout says whether it has versions. `tests/js/history-editor.test.mjs`.
+
 ## 1.3.48 (2026-12-21)
 
 ### Updated
