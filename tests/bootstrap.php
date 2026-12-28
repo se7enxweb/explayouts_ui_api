@@ -174,4 +174,5 @@ if ( !class_exists( 'expLayoutsLanguageAccess', false ) )
     require_once dirname( __DIR__, 2 ) . '/explayouts/classes/explayoutslanguageaccess.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuiapplicationapi.php';
 require_once dirname( __DIR__ ) . '/classes/explayoutsuieditoraddons.php';
+require_once dirname( __DIR__ ) . '/classes/explayoutsuidisplaysettings.php';
 require_once dirname( __DIR__ ) . '/classes/runnable/views/explayouts_ui_api/app.php';
