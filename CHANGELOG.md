@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.3.49 (2026-12-28)
 
 ### Added
 
@@ -18,6 +18,11 @@
   exports and imports carry the settings.
 - **Name and description of a layout** open in a dialog from the editor's header; `POST layouts/<id>` with `name` and
   `description` changes the draft. The address of the dialog did not exist before. `tests/DisplaySettingsTest.php`.
+
+### Fixed
+
+- Long panel headings and entries of the item menu wrap in the sidebar of the layout editor.
+- The test dependencies happy-dom and ws are at releases without known vulnerabilities (#37).
 
 ## 1.3.48 (2026-12-21)
 
