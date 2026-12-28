@@ -201,7 +201,19 @@
     "Saving...", "Saving..."|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Saved.", "Saved."|i18n( 'design/standard/explayouts_ui_api/spa' ),
     "Save your changes before confirming.", "Save your changes before confirming."|i18n( 'design/standard/explayouts_ui_api/spa' ),
-    "Confirmed.", "Confirmed."|i18n( 'design/standard/explayouts_ui_api/spa' )
+    "Confirmed.", "Confirmed."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "History", "History"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Publishing keeps the version it replaces. The newest %count are kept.", "Publishing keeps the version it replaces. The newest %count are kept."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "There are no old versions yet.", "There are no old versions yet."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "View", "View"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Restore as draft", "Restore as draft"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Replace the current draft with version %version? The changes of the draft are lost.", "Replace the current draft with version %version? The changes of the draft are lost."|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Make version %version the draft of this layout?", "Make version %version the draft of this layout?"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "The shared layout these zones were linked to is gone, so they are empty: %zones", "The shared layout these zones were linked to is gone, so they are empty: %zones"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Close", "Close"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Version %version", "Version %version"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Published %published, replaced %replaced", "Published %published, replaced %replaced"|i18n( 'design/standard/explayouts_ui_api/spa' ),
+    "Restore", "Restore"|i18n( 'design/standard/explayouts_ui_api/spa' )
 )}
 <script type="application/json" id="explayouts-spa-i18n">{json_encode( $explayouts_spa_i18n )|explode( '<' )|implode( '\u003c' )|explode( '>' )|implode( '\u003e' )}</script>
 {undef $explayouts_spa_i18n}

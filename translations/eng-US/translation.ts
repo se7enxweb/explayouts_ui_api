@@ -63,6 +63,10 @@
         <source>Embedded content</source>
         <translation>Embedded content</translation>
     </message>
+    <message>
+        <source>This version does not exist any more.</source>
+        <translation>This version does not exist any more.</translation>
+    </message>
 </context>
 <context>
     <name>design/standard/explayouts_ui_api/form_block_content</name>
@@ -992,6 +996,54 @@
     <message>
         <source>No zone accepts %name.</source>
         <translation>No zone accepts %name.</translation>
+    </message>
+    <message>
+        <source>History</source>
+        <translation>History</translation>
+    </message>
+    <message>
+        <source>Publishing keeps the version it replaces. The newest %count are kept.</source>
+        <translation>Publishing keeps the version it replaces. The newest %count are kept.</translation>
+    </message>
+    <message>
+        <source>There are no old versions yet.</source>
+        <translation>There are no old versions yet.</translation>
+    </message>
+    <message>
+        <source>View</source>
+        <translation>View</translation>
+    </message>
+    <message>
+        <source>Restore as draft</source>
+        <translation>Restore as draft</translation>
+    </message>
+    <message>
+        <source>Replace the current draft with version %version? The changes of the draft are lost.</source>
+        <translation>Replace the current draft with version %version? The changes of the draft are lost.</translation>
+    </message>
+    <message>
+        <source>Make version %version the draft of this layout?</source>
+        <translation>Make version %version the draft of this layout?</translation>
+    </message>
+    <message>
+        <source>The shared layout these zones were linked to is gone, so they are empty: %zones</source>
+        <translation>The shared layout these zones were linked to is gone, so they are empty: %zones</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Close</translation>
+    </message>
+    <message>
+        <source>Version %version</source>
+        <translation>Version %version</translation>
+    </message>
+    <message>
+        <source>Published %published, replaced %replaced</source>
+        <translation>Published %published, replaced %replaced</translation>
+    </message>
+    <message>
+        <source>Restore</source>
+        <translation>Restore</translation>
     </message>
 </context>
 <context>

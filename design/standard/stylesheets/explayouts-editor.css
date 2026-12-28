@@ -714,3 +714,31 @@ html[data-a4-theme="dark"] {
     .exp-tr-row { flex-direction: column; gap: 0.35rem; }
     .exp-tr-block { padding: 0.75rem; }
 }
+
+/* The history dialog (javascript/explayouts-history.js) */
+.exp-hist-open { display: inline-flex; align-items: center; vertical-align: middle; gap: 0.35rem; margin-right: 0.75rem; padding: 0.25rem 0.6rem; border: 1px solid var(--exled-control); border-radius: 0.25rem; background: transparent; color: var(--exled-white); font: inherit; cursor: pointer; }
+.exp-hist-open:hover { background: var(--exled-chrome-raised); }
+.exp-hist-open:focus-visible { outline: 2px solid var(--exled-focus); outline-offset: 2px; }
+.exp-hist-open > svg { flex: none; }
+.exp-hist-dialog, .exp-hist-dialog * { box-sizing: border-box; }
+.exp-hist-dialog { margin: auto; width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--exled-control); border-radius: 0.5rem; background: var(--exled-canvas); color: var(--exled-canvas-ink); }
+.exp-hist-dialog::backdrop { background: color-mix(in srgb, var(--exled-scrim) 55%, transparent); }
+.exp-hist-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.exp-hist-title { margin: 0; font-size: 1.25rem; }
+.exp-hist-note, .exp-hist-message, .exp-hist-date { color: var(--exled-muted); }
+.exp-hist-message:empty { display: none; }
+.exp-hist-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.exp-hist-item { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem 0; border-top: 1px solid var(--exled-placeholder); }
+.exp-hist-text { display: flex; flex: 1 1 14rem; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.exp-hist-date { font-size: 0.85rem; }
+.exp-hist-button { padding: 0.35rem 0.8rem; border: 1px solid var(--exled-accent); border-radius: 0.25rem; background: var(--exled-canvas); color: var(--exled-accent); font: inherit; text-decoration: none; cursor: pointer; }
+.exp-hist-button:hover { background: var(--exled-selected-tint); }
+.exp-hist-button:focus-visible { outline: 2px solid var(--exled-accent); outline-offset: 2px; }
+.exp-hist-button:disabled { opacity: 0.6; cursor: not-allowed; }
+.exp-hist-primary, .exp-hist-primary:hover { background: var(--exled-accent); color: var(--exled-on-accent); }
+.exp-hist-ask { display: flex; flex: 1 0 100%; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding: 0.6rem; border-radius: 0.25rem; background: var(--exled-shade); }
+.exp-hist-ask > span { flex: 1 1 14rem; }
+@media (max-width: 48rem) {
+    .exp-hist-open { margin-right: 0.25rem; }
+    .exp-hist-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}

@@ -100,6 +100,8 @@
     {/foreach}
     {* Also after the app bundle: the language switch and translation mode of the editor. *}
     <script src="{'javascript/explayouts-translation.js'|ezdesign('no')}" defer></script>
+    {* And the history of the layout: the versions a publish replaced. *}
+    <script src="{'javascript/explayouts-history.js'|ezdesign('no')}" defer></script>
     {* Blocking, after the tags of the deferred bundles, so it runs before them: the Cancel link, the form token on
        writes and the content browser dialog. *}
     <script src="{'javascript/explayouts-app.js'|ezdesign('no')}"></script>
