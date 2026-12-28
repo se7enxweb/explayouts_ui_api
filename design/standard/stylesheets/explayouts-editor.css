@@ -716,11 +716,12 @@ html[data-a4-theme="dark"] {
 }
 
 /* The history dialog (javascript/explayouts-history.js) */
-.exp-hist-open { display: inline-flex; align-items: center; gap: 0.35rem; margin-right: 0.75rem; padding: 0.25rem 0.6rem; border: 1px solid var(--exled-control); border-radius: 0.25rem; background: transparent; color: var(--exled-white); font: inherit; cursor: pointer; }
+.exp-hist-open { display: inline-flex; align-items: center; vertical-align: middle; gap: 0.35rem; margin-right: 0.75rem; padding: 0.25rem 0.6rem; border: 1px solid var(--exled-control); border-radius: 0.25rem; background: transparent; color: var(--exled-white); font: inherit; cursor: pointer; }
 .exp-hist-open:hover { background: var(--exled-chrome-raised); }
 .exp-hist-open:focus-visible { outline: 2px solid var(--exled-focus); outline-offset: 2px; }
 .exp-hist-open > svg { flex: none; }
-.exp-hist-dialog { width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--exled-control); border-radius: 0.5rem; background: var(--exled-canvas); color: var(--exled-canvas-ink); }
+.exp-hist-dialog, .exp-hist-dialog * { box-sizing: border-box; }
+.exp-hist-dialog { margin: auto; width: min(44rem, calc(100vw - 2rem)); max-height: calc(100vh - 4rem); overflow: auto; padding: 1.25rem; border: 1px solid var(--exled-control); border-radius: 0.5rem; background: var(--exled-canvas); color: var(--exled-canvas-ink); }
 .exp-hist-dialog::backdrop { background: color-mix(in srgb, var(--exled-scrim) 55%, transparent); }
 .exp-hist-head { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
 .exp-hist-title { margin: 0; font-size: 1.25rem; }
